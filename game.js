@@ -277,7 +277,10 @@
     if(!/^7\d{10}$/.test(phone)){$('ql-lead-status').textContent='Введите корректный номер телефона +7.';return;}
     const name=$('ql-name').value.trim();
     if(!name){$('ql-lead-status').textContent='Укажите ваше имя.';return;}
-    const payload={...attribution,name,phone:'+'+phone};
+    const quiz_discount=discountFor(state.coins);
+    const quiz_coins=state.coins;
+    const quiz_title='Скидочный тест — '+name+' — '+formatNumber(quiz_discount)+' ₸';
+    const payload={...attribution,name,phone:'+'+phone,quiz_discount,quiz_coins,quiz_title};
     submitting=true;$('ql-claim').disabled=true;$('ql-lead-status').textContent='Отправляем заявку…';
     try{
       if(!demoMode&&typeof window.qazlineSubmitLead!=='function')throw Error('not_connected');
