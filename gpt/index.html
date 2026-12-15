@@ -24,6 +24,35 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 @media(max-height:690px){.shell{gap:7px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.card{padding:15px;gap:10px;border-radius:22px}.stage{gap:10px}.intro{gap:5px}.title{font-size:clamp(24px,6.6vw,32px)}.sub{font-size:14px}.opt{min-height:47px;padding:7px 10px}.letter{width:28px;height:28px}.options{gap:6px}.back,.primary{min-height:46px}.form{gap:7px}.field input{min-height:44px;padding:8px 10px}.logo{height:34px;width:120px}header{min-height:35px}}
 @media(max-height:530px){.shell{min-height:100dvh}.card{flex:initial}.stage{justify-content:flex-start}.title{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Compact mobile-first landing */
+.shell.is-home{width:min(100%,1050px)}
+.is-home .card{padding:0;overflow:hidden;background:white;gap:0}
+.is-home .stage{justify-content:flex-start;gap:0}
+.is-home .progress,.is-home .actions{display:none}
+.hero-layout{display:grid;grid-template-columns:1fr;flex:1;min-height:0}
+.hero-copy{display:flex;flex-direction:column;gap:12px;padding:19px 20px 17px}
+.hero-eyebrow{font-weight:750;font-size:12px;letter-spacing:.04em;color:#a74915;text-transform:uppercase;margin:0}
+.hero-title{font-size:clamp(34px,9vw,52px);font-weight:850;line-height:1.03;letter-spacing:-.055em;margin:0;color:var(--navy)}
+.hero-title em{font-style:normal;color:var(--orange)}
+.hero-sub{font-size:15px;line-height:1.4;color:var(--muted);margin:0}
+.hero-picture{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:132px;height:clamp(135px,24dvh,240px);overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffcc9a 0,#ffead8 63%,#fff2e8 100%)}
+.hero-picture:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #fff9f0;border-radius:50%;top:5%;left:calc(50% - 120px)}
+.hero-picture img{position:relative;display:block;max-width:100%;width:auto;height:100%;object-fit:contain;object-position:bottom;z-index:1}
+.hero-picture .hello{position:absolute;z-index:2;left:13px;top:12px;font-size:13px;font-weight:800;color:var(--navy);background:white;border-radius:999px;padding:7px 11px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fact{background:#fff7f0;border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
+.fact strong{display:block;font-size:clamp(20px,5.6vw,27px);line-height:1.05;letter-spacing:-.045em;color:var(--navy)}
+.fact span{display:block;font-size:11px;line-height:1.25;color:var(--muted);margin-top:4px}
+.hero-cta{display:grid;gap:7px;margin-top:auto}
+.hero-cta .primary{width:100%;min-height:56px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}
+.hero-cta .primary svg{color:#fff}
+.hero-meta{text-align:center;color:var(--muted);font-size:12px;margin:0;line-height:1.3}
+.is-home .footer{font-size:11px}
+@media(min-width:760px){.is-home{min-height:min(100dvh,780px)}.is-home .card{min-height:540px}.hero-layout{grid-template-columns:1.12fr .88fr;align-items:stretch}.hero-copy{padding:40px 32px;gap:22px;justify-content:center}.hero-title{font-size:clamp(40px,5vw,64px)}.hero-sub{font-size:19px}.hero-picture{grid-column:2;grid-row:1;height:auto;min-height:100%;align-items:flex-end}.hero-picture img{max-width:100%;height:100%;max-height:520px;object-fit:contain}.hero-cta{margin-top:5px}.fact{padding:15px 8px}.fact strong{font-size:30px}.fact span{font-size:13px}.hero-picture .hello{left:20px;top:20px;font-size:16px}}
+@media(max-width:759px){.hero-picture{grid-row:1}.hero-copy{grid-row:2}.is-home .card{flex:1}}
+@media(max-width:759px) and (max-height:740px){.hero-copy{padding:13px 15px;gap:9px}.hero-title{font-size:clamp(28px,8vw,40px)}.hero-picture{height:clamp(104px,21dvh,170px);min-height:104px}.hero-sub{font-size:14px}.fact{padding:8px 4px}.hero-cta .primary{min-height:49px;font-size:15px}}
+@media(max-width:759px) and (max-height:570px){.hero-picture{height:100px;min-height:100px}.hero-copy{gap:7px;padding:11px 13px}.hero-title{font-size:28px}.hero-eyebrow{font-size:10px}.hero-sub{font-size:13px}.fact span{font-size:10px}}
 </style>
 </head>
 <body><main class="shell">
@@ -41,7 +70,7 @@ const questions=[
  {title:"Готовы заниматься онлайн?",sub:"Какой формат вам подходит?",opts:["Да, онлайн удобно","Хочу узнать, как это работает","Предпочитаю офлайн"]},
  {title:"Когда хотите начать обучение?",sub:"Подберём программу с учётом ваших планов.",opts:["Как можно скорее","В течение месяца","Пока изучаю варианты"]}
 ];
-let step=0,answers=Array(5).fill(null),started=false,completed=false,contact={name:"",phone:"",consent:false};
+let step=-1,answers=Array(5).fill(null),started=false,completed=false,contact={name:"",phone:"",consent:false};
 const $=id=>document.getElementById(id),stage=$("stage"),actions=$("actions"),progress=$("progress");
 const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 const backSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M5 12h14"/></svg>';
@@ -50,26 +79,30 @@ const params=new URLSearchParams(location.search),attribution={};
 allowed.forEach(k=>{if(params.has(k))attribution[k]=params.get(k).slice(0,500)});
 try{const stored=JSON.parse(sessionStorage.getItem("ql_gpt_attribution")||"{}");Object.assign(stored,attribution);Object.assign(attribution,stored);sessionStorage.setItem("ql_gpt_attribution",JSON.stringify(attribution))}catch(e){}
 window.dataLayer=window.dataLayer||[];
-function track(event,details={}){window.dataLayer.push({event,quiz_id:"qazline_gpt_v1",demo:true,...details})}
+function track(event,details={}){window.dataLayer.push({event,quiz_id:"qazline_gpt_v2",demo:true,...details})}
 function intro(k,title,sub){return '<div class="intro"><p class="kicker">'+k+'</p><h1 id="title" tabindex="-1" class="title">'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div>'}
 function render(focus=false){
  progress.innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<step?"complete":i===step?"active":"")+'"></i>').join("");progress.setAttribute("aria-valuenow",String(Math.min(step+1,6)));stage.classList.remove("enter");actions.innerHTML="";
- if(step<5){
+ document.querySelector(".shell").classList.toggle("is-home",step===-1);
+ if(step===-1){
+ stage.innerHTML='<div class="hero-layout"><div class="hero-copy"><p class="hero-eyebrow">Онлайн-школа для взрослых и детей</p><h1 id="title" tabindex="-1" class="hero-title">Начните говорить <em>на казахском</em> с Qazline</h1><p class="hero-sub">Подберём программу под ваш уровень и цель. Занимайтесь онлайн с преподавателем.</p><div class="facts"><div class="fact"><strong>7 000+</strong><span>учеников заговорили</span></div><div class="fact"><strong>400+</strong><span>интерактивных уроков</span></div><div class="fact"><strong>2019</strong><span>обучаем с этого года</span></div></div><div class="hero-cta"><button type="button" class="primary" id="startQuiz">Пройти тест и получить скидку '+arrow+'</button><p class="hero-meta">5 вопросов · около 30 секунд</p></div></div><div class="hero-picture"><span class="hello">Сәлем!</span><img src="https://static.tildacdn.pro/tild3134-6137-4635-b632-343661613830/20251206-IMGL0122_1_.png" alt="Фото с сайта школы Qazline" fetchpriority="high"></div></div>';
+ $("startQuiz").addEventListener("click",()=>{step=0;started=true;track("quiz_start");render(true)});
+ }else if(step<5){
  const q=questions[step];stage.innerHTML=intro("Вопрос "+(step+1)+" из 5",q.title,q.sub)+'<div class="options" role="group" aria-label="Варианты ответа">'+q.opts.map((o,i)=>'<button type="button" class="opt'+(answers[step]===i?" selected":"")+'" data-option="'+i+'" aria-pressed="'+(answers[step]===i)+'"><span class="letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="label">'+o+'</span>'+arrow+'</button>').join("")+'</div>';
- if(step>0){actions.innerHTML='<button type="button" class="back" id="back">'+backSvg+'Назад</button>'}
+ if(step>=0){actions.innerHTML='<button type="button" class="back" id="back">'+backSvg+'Назад</button>'}
  const hint=document.createElement("span");hint.className="sub";hint.style.marginLeft="auto";hint.textContent="Выберите один вариант";actions.appendChild(hint);
  stage.querySelectorAll("[data-option]").forEach(b=>b.addEventListener("click",()=>{if(!started){started=true;track("quiz_start")}answers[step]=Number(b.dataset.option);track("quiz_step_"+(step+1),{step:step+1,answer_index:answers[step]});step++;if(step===5&&!completed){completed=true;track("quiz_complete")}render(true)}))
  }else if(step===5){
  const recommendation=answers[0]===1?"Казахский для детей":answers[0]===2?"Обучение для взрослых и детей":"Казахский для взрослых";
- stage.innerHTML=intro("Последний шаг","Подберём программу для вас","Оставьте контакты для консультации.")+'<div class="result"><b>'+recommendation+'</b><p>Уточним уровень, формат и подходящий график.</p></div><form id="contactForm" class="form"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" autocomplete="off" placeholder="Имя" required maxlength="80"></div><div class="field"><label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__" required maxlength="20"></div><label class="consent"><input type="checkbox" id="consent" required><span>Согласен на обработку контактных данных для консультации.</span></label><div class="notice">Демо: используйте тестовые данные. Контакты не отправляются.</div></form>';
+ stage.innerHTML=intro("Последний шаг","Ваша программа и скидка","Оставьте контакты, чтобы узнать условия скидки и подобрать обучение.")+'<div class="result"><b>'+recommendation+'</b><p>Уточним уровень, формат и подходящий график.</p></div><form id="contactForm" class="form"><div class="field"><label for="name">Ваше имя</label><input id="name" name="name" autocomplete="off" placeholder="Имя" required maxlength="80"></div><div class="field"><label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__" required maxlength="20"></div><label class="consent"><input type="checkbox" id="consent" required><span>Согласен на обработку контактных данных для консультации.</span></label><div class="notice">Демо: используйте тестовые данные. Контакты не отправляются.</div></form>';
  const name=$("name"),phone=$("phone"),consent=$("consent");
  name.value=contact.name;phone.value=contact.phone;consent.checked=contact.consent;
  name.addEventListener("input",()=>{contact.name=name.value});phone.addEventListener("input",()=>{contact.phone=phone.value;phone.setCustomValidity("")});consent.addEventListener("change",()=>{contact.consent=consent.checked});
- actions.innerHTML='<button type="button" class="back" id="back">'+backSvg+'Назад</button><button class="primary" type="submit" form="contactForm">Получить консультацию</button>';
- $("contactForm").addEventListener("submit",e=>{e.preventDefault();const digits=phone.value.replace(/\D/g,"");if(!/^[78]\d{10}$/.test(digits)){phone.setCustomValidity("Введите номер из 11 цифр, начиная с +7 или 8.");phone.reportValidity();return}if(!name.value.trim()){name.setCustomValidity("Введите имя.");name.reportValidity();return}track("quiz_demo_submit");contact={name:"",phone:"",consent:false};step=6;render(true)});name.addEventListener("input",()=>name.setCustomValidity(""));
+ actions.innerHTML='<button type="button" class="back" id="back">'+backSvg+'Назад</button><button class="primary" type="submit" form="contactForm">Получить скидку</button>';
+ $("contactForm").addEventListener("submit",e=>{e.preventDefault();const digits=phone.value.replace(/\D/g,"");if(!/^[78]\d{10}$/.test(digits)){phone.setCustomValidity("Введите номер из 11 цифр, начиная с +7 или 8.");phone.reportValidity();return}if(!name.value.trim()){name.setCustomValidity("Введите имя.");name.reportValidity();return}const labels=["Для кого","Уровень","Цель","Формат","Начало обучения"];const comment=["Источник: ChatGPT Ads",...questions.map((q,i)=>labels[i]+": "+q.opts[answers[i]])].join("\\n");window.qazlineQuizDemo={comment,attribution:{...attribution}};track("quiz_demo_submit");contact={name:"",phone:"",consent:false};step=6;render(true)});name.addEventListener("input",()=>name.setCustomValidity(""));
  }else{
  stage.innerHTML='<div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>'+intro("Готово!","Спасибо за ответы!","Демонстрационный квиз пройден. Заявка не отправлена.")+'<div class="result"><b>Что дальше?</b><p>В рабочей версии специалист Qazline свяжется с вами и поможет подобрать обучение.</p></div>';
- actions.innerHTML='<button type="button" class="primary" id="restart">Пройти заново</button>'; $("restart").addEventListener("click",()=>{step=0;answers=Array(5).fill(null);started=false;completed=false;contact={name:"",phone:"",consent:false};render(true)})
+ actions.innerHTML='<button type="button" class="primary" id="restart">Пройти заново</button>'; $("restart").addEventListener("click",()=>{step=-1;answers=Array(5).fill(null);started=false;completed=false;contact={name:"",phone:"",consent:false};render(true)})
  }
  if($("back"))$("back").addEventListener("click",()=>{step--;render(true)});
  stage.classList.add("enter");if(focus)$("title").focus({preventScroll:true});
