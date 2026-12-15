@@ -67,7 +67,7 @@
 "use strict";
 const root=document.currentScript.previousElementSibling;
 if(!root||!root.classList.contains("ql-ads"))return;
-const variant=root.dataset.variant,live=root.dataset.mode==="tilda";
+const variant="quiz",live=root.dataset.mode==="tilda";
 const params=new URLSearchParams(location.search);
 const requested=params.get("type");
 const preset=requested==="adult"||requested==="child"?requested:"";
@@ -89,17 +89,17 @@ child:[
 const typeName=t=>t==="adult"?"Казахский для взрослых":t==="child"?"Казахский для детей":"Не выбрано";
 let type=preset,step=-1,answers=Array(5).fill(null),submitted=false,comment="",nativeForm=null,nativeReady=false;
 const stage=root.querySelector(".ql-content"),slot=root.querySelector(".ql-native"),notice=root.querySelector(".ql-native-notice");
-const photo='<div class="ql-photo"><div class="ql-art-label" aria-hidden="true"><span>Қазақша сөйлейік!</span><span>Скидка на обучение</span></div><img src="https://static.tildacdn.pro/tild3134-6137-4635-b632-343661613830/20251206-IMGL0122_1_.png" alt="Преподаватель Qazline в фирменной толстовке" fetchpriority="high" onerror="this.hidden=true"></div>';
+const photo='<div class="ql-photo"><div class="ql-art-label" aria-hidden="true"><span>Қазақша сөйлейік!</span><span>Казахский для жизни</span></div><img src="https://static.tildacdn.pro/tild3134-6137-4635-b632-343661613830/20251206-IMGL0122_1_.png" alt="Преподаватель Qazline в фирменной толстовке" fetchpriority="high" onerror="this.hidden=true"></div>';
 const facts='<div class="ql-facts"><div class="ql-fact"><strong>7 000+</strong><span>учеников заговорили</span></div><div class="ql-fact"><strong>400+</strong><span>интерактивных уроков</span></div><div class="ql-fact"><strong>С 2019</strong><span>года обучаем</span></div></div>';
 const arrow='<span class="ql-arrow" aria-hidden="true">→</span>';
 const track=(event,extra={})=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event,landing_variant:variant,product:type||"unknown",demo:!live,...extra})};
 const attribution={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","oppref"].forEach(k=>{if(params.has(k))attribution[k]=params.get(k).slice(0,300).replace(/[\r\n]/g," ")});
-function makeComment(){return ["Источник: ChatGPT Ads","Вариант: "+(variant==="quiz"?"Квиз":"Прямая заявка"),"Направление: "+typeName(type),...(variant==="quiz"&&sets[type]?sets[type].map((q,i)=>q.label+": "+q.a[answers[i]]):[]),...(attribution.oppref?["oppref: "+attribution.oppref]:[])].join("\n")}
-function formMarkup(){return '<form class="ql-form" data-demo-form><div class="ql-field"><label for="ql-demo-name">Ваше имя</label><input id="ql-demo-name" name="name" placeholder="Ваше имя" maxlength="80" autocomplete="off" required></div><div class="ql-field"><label for="ql-demo-phone">Номер телефона</label><input id="ql-demo-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="20" autocomplete="off" required></div><label class="ql-consent"><input type="checkbox" required><span>Согласен на обработку контактных данных для консультации.</span></label><button class="ql-primary" type="submit">Получить скидку</button><p class="ql-demo-note">Демо: вводите тестовые данные. Заявка не отправляется.</p></form>'}
+function makeComment(){return ["Источник: ChatGPT Ads","Вариант: Квиз","Направление: "+typeName(type),...sets[type].map((q,i)=>q.label+": "+q.a[answers[i]]),...(attribution.oppref?["oppref: "+attribution.oppref]:[])].join("\n")}
+function formMarkup(){return '<form class="ql-form" data-demo-form><div class="ql-field"><label for="ql-demo-name">Ваше имя</label><input id="ql-demo-name" name="name" placeholder="Ваше имя" maxlength="80" autocomplete="off" required></div><div class="ql-field"><label for="ql-demo-phone">Номер телефона</label><input id="ql-demo-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="20" autocomplete="off" required></div><label class="ql-consent"><input type="checkbox" required><span>Согласен на обработку контактных данных для консультации.</span></label><button class="ql-primary" type="submit">Подобрать обучение</button><p class="ql-demo-note">Демо: вводите тестовые данные. Заявка не отправляется.</p></form>'}
 function heading(){return type==="adult"?'Казахский <em>для взрослых</em>':type==="child"?'Казахский <em>для детей</em>':'Заговорите <em>на казахском</em>'}
 function setNative(show){
  slot.hidden=!show;
- if(!live||!show)return;
+ if(!live||!show||step!==5||!sets[type]||answers.some(a=>a===null))return;
  comment=makeComment();
  if(!nativeReady){notice.hidden=false;return}
  const field=nativeForm.querySelector('[name="comment"]');
@@ -116,21 +116,16 @@ function mountNative(){
  const form=record.querySelector("form");
  if(!form)return;
  nativeForm=form;slot.appendChild(record);nativeReady=true;
- form.addEventListener("submit",e=>{const field=form.querySelector('[name="comment"]');if(!field||slot.hidden){e.preventDefault();e.stopImmediatePropagation();return}field.value=makeComment()},true);
+ form.addEventListener("submit",e=>{const field=form.querySelector('[name="comment"]');if(!field||slot.hidden||step!==5||!sets[type]||answers.some(a=>a===null)){e.preventDefault();e.stopImmediatePropagation();return}field.value=makeComment()},true);
  form.addEventListener("tildaform:aftersuccess",()=>{track("lead_created")},{once:true});
- setNative(variant==="direct"||step===5);
+ setNative(step===5);
 }
 function start(t){if(!sets[t])return;type=t;step=0;answers=Array(5).fill(null);track("quiz_start");render(true)}
 function home(){
  const copy='<div class="ql-copy"><p class="ql-kicker">Онлайн-школа казахского языка</p><h1 class="ql-title" tabindex="-1">'+heading()+'</h1><p class="ql-sub">Живое общение с преподавателем. Онлайн, с любого уровня.</p>'+facts;
- if(variant==="direct"){
- stage.innerHTML='<div class="ql-home ql-direct">'+photo+copy+'<p class="ql-sub"><strong>Оставьте контакты и получите скидку на обучение.</strong></p>'+(live?'':formMarkup())+'</div></div>';
- setNative(live);
- }else{
- const choices=preset?'<button type="button" class="ql-primary" data-type="'+preset+'">Пройти тест и получить скидку →</button>':'<p class="ql-sub"><strong>Выберите направление</strong></p><div class="ql-choices"><button type="button" class="ql-option" data-type="adult"><span><b>Казахский для взрослых</b><small>Для жизни, общения и карьеры</small></span>'+arrow+'</button><button type="button" class="ql-option" data-type="child"><span><b>Казахский для детей</b><small>Для школы, общения и развития</small></span>'+arrow+'</button></div>';
- stage.innerHTML='<div class="ql-home">'+photo+copy+choices+'<p class="ql-demo-note" style="text-align:center">5 вопросов · получите скидку на обучение</p></div></div>';
+ const choices=preset?'<button type="button" class="ql-primary" data-type="'+preset+'">Подобрать обучение →</button>':'<p class="ql-sub"><strong>Выберите направление</strong></p><div class="ql-choices"><button type="button" class="ql-option" data-type="adult"><span><b>Казахский для взрослых</b><small>Для жизни, общения и карьеры</small></span>'+arrow+'</button><button type="button" class="ql-option" data-type="child"><span><b>Казахский для детей</b><small>Для школы, общения и развития</small></span>'+arrow+'</button></div>';
+ stage.innerHTML='<div class="ql-home">'+photo+copy+choices+'<p class="ql-demo-note" style="text-align:center">5 вопросов · около 30 секунд</p></div></div>';
  stage.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.type)));
- }
 }
 function question(){
  const q=sets[type][step];
@@ -138,7 +133,7 @@ function question(){
  stage.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[step]=Number(b.dataset.answer);track("quiz_step_"+(step+1),{step:step+1});step++;if(step===5)track("quiz_complete");render(true)}));
 }
 function contacts(){
- stage.innerHTML='<div class="ql-stage"><div class="ql-progress" aria-hidden="true">'+Array.from({length:5},()=>'<span class="is-on"></span>').join("")+'</div><p class="ql-kicker">Последний шаг</p><h1 class="ql-title" tabindex="-1">Ваша программа и скидка</h1><p class="ql-sub">Оставьте контакты, чтобы узнать условия скидки и подобрать обучение.</p><div class="ql-result"><strong>'+typeName(type)+'</strong></div>'+(live?'':formMarkup())+'<button type="button" class="ql-back" data-back>← Назад</button></div>';
+ stage.innerHTML='<div class="ql-stage"><div class="ql-progress" aria-hidden="true">'+Array.from({length:5},()=>'<span class="is-on"></span>').join("")+'</div><p class="ql-kicker">Последний шаг</p><h1 class="ql-title" tabindex="-1">Подберём вашу программу</h1><p class="ql-sub">Оставьте контакты — специалист Qazline поможет подобрать программу и расскажет об условиях обучения.</p><div class="ql-result"><strong>'+typeName(type)+'</strong></div>'+(live?'':formMarkup())+'<button type="button" class="ql-back" data-back>← Назад</button></div>';
  setNative(live);
 }
 function result(){stage.innerHTML='<div class="ql-stage"><p class="ql-kicker">Готово</p><h1 class="ql-title" tabindex="-1">Спасибо за ответы!</h1><p class="ql-sub">Демонстрационная заявка сформирована, но не отправлена.</p><div class="ql-result"><strong>Комментарий для amoCRM</strong><pre></pre></div><button type="button" class="ql-primary" data-restart>Начать заново</button></div>';stage.querySelector("pre").textContent=comment;stage.querySelector("[data-restart]").addEventListener("click",()=>{submitted=false;type=preset;step=-1;answers=Array(5).fill(null);render(true)})}
