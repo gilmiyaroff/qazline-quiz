@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Казахский онлайн для взрослых и детей — Qazline</title>
+  <meta name="description" content="Ответьте на 5 вопросов, чтобы подобрать онлайн-курс казахского для себя или ребёнка и узнать расписание и стоимость.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="quiz.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="3"/><path d="m15.5 10 5.1-3.1c.7-.4 1.4 0 1.4.8v8.6c0 .8-.7 1.2-1.4.8L15.5 14"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.1.7-1.6 1-1.6 2M12 17v-.12"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<div class="page">
+  <header>
+    <img class="brand" src="assets/qazline.png" alt="Qazline" width="578" height="191">
+    <nav aria-label="Об обучении">
+      <button data-info="classes">Как проходят уроки</button>
+      <button data-info="faq"><svg class="icon"><use href="#help"/></svg>Вопросы и ответы</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="eyebrow"><svg class="icon"><use href="#camera"/></svg>Онлайн с преподавателем</div>
+        <h1 id="title" tabindex="-1">Заговорите<br><span>на <span class="word">казахском<svg viewBox="0 0 415 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16Q170 -9 407 10Q420 14 405 16Q203 6 8 23Q-4 23 4 16Z"/></svg></span></span></h1>
+        <p class="introtext">Ответьте на 5 вопросов. Подберём курс и&nbsp;пришлём расписание и&nbsp;стоимость в&nbsp;WhatsApp.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="sun"></div>
+        <img src="assets/student.webp" class="student" width="1100" height="1100" fetchpriority="high" alt="">
+        <div class="hello" lang="kk">Сәлем!</div>
+        <svg class="rays" viewBox="0 0 80 76"><path d="M49 53Q35 36 22 23M34 69Q20 62 5 61M71 39Q68 24 69 6"/></svg>
+        <svg class="stars" viewBox="0 0 74 86"><path d="M31 25Q32 53 57 55Q33 56 30 83Q28 58 5 55Q27 52 31 25ZM58 4Q58 18 71 19Q59 21 58 34Q55 21 44 19Q56 18 58 4Z"/></svg>
+        <svg class="loop" viewBox="0 0 150 90"><path d="M144 16C114 92 36 68 59 34C75 9 114 63 7 77M23 56 5 78l28 5"/></svg>
+      </div>
+      <div class="actions">
+        <div class="buttons">
+          <button class="cta adult" data-start="adult">Для взрослых<svg class="icon"><use href="#arrow"/></svg></button>
+          <button class="cta child" data-start="child">Для детей<svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="duration"><svg class="icon"><use href="#time"/></svg>Займёт около 30 секунд</div>
+      </div>
+    </section>
+    <section class="facts" aria-label="Об онлайн-школе Qazline">
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="23" cy="17" r="9"/><path d="M6 45v-4c0-13 34-13 34 0v4M38 9c9 2 9 14 0 16m5 7q8 2 8 9v4"/></svg>
+        <p><b>7 000+</b>учеников</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="7" width="46" height="34" rx="6"/><path d="M20 49h16m-8-8v8M24 17l11 7-11 7Z"/></svg>
+        <p><b>400+</b>интерактивных уроков</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="33" width="9" height="15" rx="2"/><rect x="23" y="21" width="9" height="27" rx="2"/><rect x="40" y="8" width="9" height="40" rx="2"/></svg>
+        <p><b>А1–В2</b>группы по уровню</p>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="quiz" aria-labelledby="qtitle">
+  <button class="close" aria-label="Закрыть подбор"><svg class="icon"><use href="#cross"/></svg></button>
+  <div id="stage"></div>
+</dialog>
+<dialog id="info" aria-labelledby="ititle">
+  <button class="close" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button>
+  <h2 id="ititle">Как проходят уроки</h2>
+  <div id="explain">
+    <h3>Встречаемся по видеосвязи</h3>
+    <p>Подключайтесь с телефона или компьютера. Можно заниматься в группе своего уровня или один на один с преподавателем.</p>
+    <h3>Говорим с первого занятия</h3>
+    <p>Например, учимся заказывать в кафе. Преподаватель играет бариста, а вы просите чай и уточняете цену. Потом меняемся ролями.</p>
+    <h3>Практикуемся между уроками</h3>
+    <p>Повторяйте темы на платформе и задавайте вопросы преподавателю в чате.</p>
+  </div>
+  <div id="questions">
+    <details><summary>Можно начать с нуля?</summary><p>Да. Начнём с простых фраз, чтобы вы могли поздороваться, представиться и задать первый вопрос.</p></details>
+    <details><summary>Есть занятия для детей?</summary><p>Да, для дошкольников и школьников. Учитываем возраст, знание языка и цель занятий, например подготовку к школе или общение с близкими.</p></details>
+    <details><summary>Сколько стоит обучение?</summary><p>Стоимость зависит от программы и формата занятий. Выберите направление и ответьте на пять вопросов, чтобы запросить подходящие варианты с ценами в WhatsApp.</p></details>
+    <details><summary>Как узнать расписание?</summary><p>В конце подбора укажите удобное время. Менеджер сверит его с расписанием и предложит доступные варианты в WhatsApp.</p></details>
+    <details><summary>Как проходят уроки?</summary><p>Онлайн, с преподавателем в группе или индивидуально. На уроках разыгрываем диалоги из жизни, а между встречами можно повторять материал на платформе.</p></details>
+  </div>
+  <button class="cta" id="choose">Подобрать курс<svg class="icon"><use href="#arrow"/></svg></button>
+</dialog>
+</body>
+</html>

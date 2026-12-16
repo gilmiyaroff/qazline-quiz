@@ -1,0 +1,153 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const quiz = $('#quiz'), info = $('#info'), stage = $('#stage');
+  const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
+  const back = '<button class="back" type="button" data-back>'+arrow+'Назад</button>';
+  const params = new URLSearchParams(location.search);
+  const attribution = {};
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','oppref']) {
+    const value = params.get(key);
+    if (value) attribution[key] = value.slice(0,300).replace(/[\r\n]/g,' ');
+  }
+
+  const when = ['Время','Когда удобнее заниматься?',['Утром','Днём','Вечером','Расписание гибкое']];
+  const format = ['Формат','Какой формат вам ближе?',['В группе своего уровня','Один на один с преподавателем','Хочу сравнить оба варианта']];
+  const questions = {
+    adult: [
+      ['Цель','Где вы хотите говорить по-казахски?',['В повседневной жизни','На работе с коллегами и клиентами','Дома с родными','Везде, где есть возможность']],
+      ['Уровень','Как у вас сейчас с казахским?',['Начинаю с нуля','Понимаю, но отвечаю по-русски','Могу поддержать простой разговор','Говорю и хочу звучать естественнее']],
+      ['Трудности','Что сейчас сложнее всего?',['Не знаю, с чего начать','Трудно подобрать слова','Боюсь ошибиться','Не с кем практиковаться']],
+      format, when
+    ],
+    child: [
+      ['Возраст','Сколько лет ребёнку?',['До 6 лет','6–9 лет','10–13 лет','14 лет и старше']],
+      ['Цель','Что важнее всего для ребёнка?',['Разговаривать с близкими','Лучше понимать уроки в школе','Подготовиться к казахской школе','Общаться с друзьями']],
+      ['Уровень','Как у ребёнка с казахским?',['Пока не знает язык','Знает отдельные слова','Понимает, но отвечает по-русски','Уже говорит простыми фразами']],
+      format, when
+    ]
+  };
+  const examples = {
+    adult: [
+      'В кафе попробуйте заказать чай. «Бір шай беріңізші» — «Дайте, пожалуйста, один чай».',
+      'На работе предложите созвон. «Қашан сөйлесе аламыз?» — «Когда мы можем поговорить?»',
+      'Спросите близкого человека за ужином. «Күнің қалай өтті?» — «Как прошёл твой день?»',
+      'Начните знакомство с вопроса. «Сіз қай қаладансыз?» — «Вы из какого города?»'
+    ],
+    child: [
+      'Предложите ребёнку позвать бабушку на чай. «Әже, шай ішесіз бе?» — «Бабушка, будете чай?»',
+      'Потренируйте просьбу на уроке. «Қайталаңызшы» — «Повторите, пожалуйста».',
+      'Поиграйте в школу. Спросите «Қалам қайда?» — «Где ручка?» Пусть ребёнок найдёт её и ответит «Міне!» — «Вот!»',
+      'Попробуйте вместе пригласить друга в игру. «Бірге ойнайық!» — «Давай поиграем вместе!»'
+    ]
+  };
+  const labels = {adult:'Для взрослых',child:'Для детей'};
+  let type, step, answers;
+  function track(event, data = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event, demo:true, landing_variant:'gpt-ads', product:type || 'unknown', ...data});
+  }
+  function show(markup) {
+    stage.innerHTML = markup;
+    if (!quiz.open) quiz.showModal();
+    quiz.scrollTop = 0;
+    $('#qtitle').focus({preventScroll:true});
+  }
+  function start(product) {
+    type = product;
+    step = 0;
+    answers = [];
+    track('quiz_start');
+    render();
+  }
+  function render() {
+    const list = questions[type];
+    const last = step === list.length;
+    const head = '<div class="step">'+labels[type]+'<span>'+(last?'Ваш результат':(step+1)+' из '+list.length)+'</span></div>'+
+      '<div class="progress" aria-hidden="true">'+list.map((_,i)=>'<i class="'+(i<=step?'filled':'')+'"></i>').join('')+'</div>';
+    if (last) return contacts(head);
+    const [,title,options] = list[step];
+    show(head+'<h2 id="qtitle" tabindex="-1">'+title+'</h2>'+
+      options.map((text,i)=>'<button class="choice" data-index="'+i+'" aria-pressed="'+(answers[step]===i)+'">'+text+arrow+'</button>').join('')+back);
+  }
+  function comment() {
+    return ['Заявка с посадочной GPT Ads',labels[type],
+      ...questions[type].map(([field,,options],i)=>field+': '+options[answers[i]]),
+      ...Object.entries(attribution).map(([key,value])=>key+': '+value)
+    ].join('\n');
+  }
+  function contacts(head) {
+    const goal = answers[type==='adult'?0:1];
+    const demo = examples[type][goal];
+    const caption = ['Занятия в группе','Индивидуальные занятия','Группа или индивидуально'][answers[3]];
+    show(head+'<h2 id="qtitle" tabindex="-1">'+caption+'</h2>'+
+      '<p class="result">'+demo+'</p>'+
+      '<p>Пришлём в WhatsApp расписание и стоимость '+(answers[3]===2?'обоих форматов.':'занятий.')+'</p>'+
+      '<form autocomplete="off"><label for="name">'+(type==='child'?'Имя родителя':'Ваше имя')+'</label>'+
+      '<input id="name" name="person" required maxlength="70" placeholder="Имя">'+
+      '<label for="phone">Номер WhatsApp</label>'+
+      '<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required>'+
+      '<button class="cta" type="submit">Получить расписание и цены'+arrow+'</button>'+
+      '<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small>'+
+      '<small class="demo">Демо. Используйте вымышленные данные. Заявка не отправляется.</small></form>'+back);
+    const person = $('#name'), phone = $('#phone');
+    for (const input of [person,phone]) input.oninput = () => input.setCustomValidity('');
+    stage.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      if (!/\p{L}/u.test(person.value)) {
+        person.setCustomValidity('Укажите имя.');
+        return person.reportValidity();
+      }
+      const digits = phone.value.replace(/\D/g,'');
+      if (!/^\+?[\d()\s-]+$/.test(phone.value.trim()) || !/^(?:[78])?\d{10}$/.test(digits)) {
+        phone.setCustomValidity('Укажите номер с кодом +7, например +7 (700) 123-45-67.');
+        return phone.reportValidity();
+      }
+      // The demo intentionally never transmits or persists contact details.
+      const note = comment();
+      track('quiz_demo_submit');
+      show('<h2 id="qtitle" tabindex="-1">Подбор завершён</h2><p>Это демонстрация. Контакты не сохранены, сообщение в WhatsApp не придёт.</p>'+
+        '<details><summary>Ответы для менеджера</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p></details>'+
+        '<button class="cta" data-finish>Готово</button>');
+      stage.querySelector('details p').textContent = note;
+    };
+  }
+  function selectProduct() {
+    show('<h2 id="qtitle" tabindex="-1">Выберите курс</h2>'+
+      Object.entries(labels).map(([key,title])=>'<button class="choice" data-start="'+key+'">'+title+arrow+'</button>').join(''));
+  }
+  document.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const data = button.dataset;
+    if (data.info) {
+      const faq = data.info === 'faq';
+      $('#ititle').textContent = button.textContent;
+      $('#questions').hidden = !faq;
+      $('#explain').hidden = faq;
+      info.showModal();
+      info.scrollTop = 0;
+    } else if (button.id==='choose') {
+      info.close();
+      selectProduct();
+    } else if (button.matches('.close,[data-finish]')) {
+      button.closest('dialog').close();
+    } else if (data.start) {
+      start(data.start);
+    } else if ('index' in data) {
+      answers[step] = Number(data.index);
+      step++;
+      track('quiz_step_'+step,{step});
+      if (step === questions[type].length) track('quiz_complete');
+      render();
+    } else if ('back' in data) {
+      if (step===0) return selectProduct();
+      step--;
+      render();
+    }
+  });
+  quiz.addEventListener('close',()=>stage.replaceChildren());
+  track('landing_view');
+  const preset = params.get('type');
+  if (preset==='adult' || preset==='child') start(preset);
+})();
