@@ -22,15 +22,15 @@ nav{gap:3cqw;font-size:clamp(14px,1.25cqw,17px);letter-spacing:-.03em}
 nav button{gap:9px;min-height:44px;letter-spacing:inherit}
 nav button:last-child{border:1px solid #dcdde5;border-radius:99px;padding:0 20px}
 .hero{isolation:isolate;position:relative;overflow:hidden;background:var(--paper);border-radius:3cqw;display:grid;grid-template-columns:53% 47%;grid-template-rows:auto auto;padding:5.2cqw 0 4.8cqw 5.5cqw}
-.intro,.actions{z-index:1}
+.intro,.actions{z-index:1;grid-column:1}
 .eyebrow,.duration{gap:.55em;letter-spacing:-.02em}
 .eyebrow{font-size:1.39cqw;font-weight:700}
 .eyebrow svg{color:var(--orange);width:1.45em;height:1.45em}
-h1{font-size:6.82cqw;line-height:1.035;letter-spacing:-.073em;margin:1.6cqw 0 2.6cqw -.05em}
+h1{font-size:6.82cqw;line-height:1.035;letter-spacing:-.061em;margin:1.6cqw 0 2.6cqw -.05em}
 h1>span{color:var(--orange);white-space:nowrap}
 .word{position:relative}
 .word svg{position:absolute;width:99%;left:1%;bottom:-.11em;height:.24em;fill:var(--orange)}
-.introtext{font-size:1.69cqw;letter-spacing:-.026em;max-width:36cqw;line-height:1.47}
+.introtext{font-size:1.69cqw;letter-spacing:-.026em;max-width:36cqw;line-height:1.47;text-wrap:balance}
 .buttons{gap:1.05cqw;margin-top:2.55cqw}
 .cta{background:var(--orange);font-weight:700;color:white;gap:1.7em;letter-spacing:-.025em;font-size:1.52cqw;min-height:5.15cqw;padding:0 2cqw;border-radius:1.38cqw}
 .cta .icon{transition:transform .18s;stroke-width:2.2}
@@ -109,14 +109,14 @@ small{display:block;color:var(--gray);margin-top:10px;font-size:12px}
   .eyebrow{font-size:clamp(13px,3.7cqw,16px)}
   h1{font-size:12.5cqw;margin:3.5cqw 0 5.8cqw}
   .introtext{max-width:90%;font-size:clamp(15px,4.27cqw,19px);margin:auto;line-height:1.4;text-wrap:balance}
-  .art{position:relative;grid-row:3;margin:0 auto;right:auto;width:min(89%,38svh);min-width:180px}
-  .hello{font-size:min(8.1cqw,3.55svh);right:-5%}
+  .art{position:relative;grid-row:3;margin:0 auto;right:auto;width:min(86%,34svh);min-width:180px}
+  .hello{font-size:min(8.1cqw,3.55svh);right:-2%}
   .art .loop{display:none}
   .art .rays{left:4%}
   .buttons{gap:2.3cqw;margin-top:5cqw}
   .hero .cta{min-height:clamp(50px,14cqw,62px);border-radius:14px;font-size:clamp(14px,4.05cqw,19px);gap:2.4cqw;padding:0 4cqw}
   .duration{margin:3cqw 0 4cqw;font-size:13px}
-  .facts{width:100%;margin:24px auto;align-items:stretch}
+  .facts{width:100%;margin:20px auto 12px;align-items:stretch}
   .facts>div{flex-direction:column;justify-content:flex-start;text-align:center;gap:7px}
   .facts svg{width:30px}
   .facts b{font-size:clamp(19px,5.4cqw,24px)}
