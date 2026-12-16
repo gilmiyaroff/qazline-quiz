@@ -63,8 +63,7 @@
   function render() {
     const list = questions[type];
     const last = step === list.length;
-    const head = '<div class="step">'+labels[type]+'<span>'+(last?'Ваш результат':(step+1)+' из '+list.length)+'</span></div>'+
-      '<div class="progress" aria-hidden="true">'+list.map((_,i)=>'<i class="'+(i<=step?'filled':'')+'"></i>').join('')+'</div>';
+    const head = '<div class="step">'+labels[type]+'<span>'+(last?'Ваш результат':(step+1)+' из '+list.length)+'</span></div>';
     if (last) return contacts(head);
     const [,title,options] = list[step];
     show(head+'<h2 id="qtitle" tabindex="-1">'+title+'</h2>'+
