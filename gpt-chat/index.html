@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Подбор курса казахского в чате · Qazline</title>
+  <meta name="description" content="Выберите онлайн-курс казахского для себя или ребёнка. Ответьте на вопросы помощника Qazline и запросите цены и расписание в WhatsApp.">
+  <link rel="icon" href="assets/orb.svg">
+  <link rel="preload" as="image" href="assets/orb.svg">
+  <link rel="stylesheet" href="chat.css">
+  <script defer src="chat.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.8 20.5v-1.1c0-3.2 3.2-5.1 7.2-5.1s7.2 1.9 7.2 5.1v1.1"/></symbol>
+  <symbol id="child" viewBox="0 0 24 24"><path d="M3.5 10a8.7 8.7 0 0 1 17 0c2.8-.1 2.8 4.2-.2 4.3a8.7 8.7 0 0 1-16.6 0c-3 .1-3-4.4-.2-4.3ZM12 3.2c-1.8 1.7-.9 4 1.3 3.7M8.7 11v.6m6.6-.6v.6m-5.6 3.1q2.3 2.2 4.6 0"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.2 4.6v14Q8 17 12 20q4-3 9.8-1.4v-14Q16 3 12 6v14"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20.4 7.6a2.85 2.85 0 0 0-4-4L4 16ZM14.5 5.5l4 4"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M20.6 6.3 12 15l-4 1 1-4 8.7-8.7a2.1 2.1 0 0 1 2.9 3Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header>
+  <button id="brand" aria-haspopup="dialog" aria-label="О школе Qazline">Qazline<svg><use href="#down"/></svg></button>
+  <div class="tools">
+    <button id="lessons" aria-haspopup="dialog"><svg><use href="#book"/></svg>Как проходят уроки</button>
+    <button id="restart" hidden aria-label="Новый чат" title="Новый чат" aria-haspopup="dialog"><svg><use href="#new"/></svg></button>
+  </div>
+</header>
+<main class="welcome" id="chat" aria-label="Чат с помощником Qazline">
+  <div id="thread">
+    <div class="turn" id="greeting">
+      <div class="agent">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="words">
+          <h1 lang="kk">Сәлеметсіз бе!</h1>
+          <p>Для кого вы ищете уроки казахского?</p>
+        </div>
+      </div>
+      <div class="choices" id="first" role="group" aria-label="Для кого вы ищете уроки казахского?">
+        <button class="answer" data-pick="0"><svg><use href="#person"/></svg>Для себя</button>
+        <button class="answer" data-pick="1"><svg><use href="#child"/></svg>Для ребёнка</button>
+      </div>
+      <p class="hint">Подберём курс и&nbsp;пришлём расписание и&nbsp;цены в&nbsp;WhatsApp.</p>
+    </div>
+  </div>
+  <noscript>Для подбора курса включите JavaScript в браузере.</noscript>
+</main>
+<div id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="about" aria-labelledby="about-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="about-title">Онлайн-школа Qazline</h2>
+  <p>Помогаем взрослым и детям заговорить по-казахски. У нас можно начать с нуля или подобрать группу по уровню.</p>
+  <h3>Как работает чат?</h3>
+  <p>Выбирайте ответы кнопками. Чтобы изменить выбор, нажмите на свой ответ в переписке. В конце можно запросить расписание и цены в WhatsApp.</p>
+  <a href="https://www.qazline.kz/" target="_blank" rel="noopener noreferrer">Перейти на сайт школы</a>
+  <button class="primary close-action">Вернуться в чат</button>
+</dialog>
+<dialog id="info" aria-labelledby="lesson-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="lesson-title">Как проходят уроки</h2>
+  <p>Встречаемся с преподавателем по видеосвязи. Можно учиться один на один или в группе своего уровня.</p>
+  <h3>Для взрослых</h3>
+  <p>Разыгрываем ситуации из жизни. Например, вы пришли в кафе и хотите узнать цену. Спросите «Мынау қанша тұрады?» — «Сколько это стоит?»</p>
+  <h3>Для детей</h3>
+  <p>Знакомимся с языком через игру. Например, учитель просит найти предмет в комнате, а ребёнок показывает его и называет по-казахски.</p>
+  <button class="primary close-action">Вернуться в чат</button>
+</dialog>
+<dialog id="reset" aria-labelledby="reset-title">
+  <h2 id="reset-title">Начать новый чат?</h2>
+  <p>Текущие ответы и введённые контакты исчезнут.</p>
+  <div class="dialog-actions"><button class="close-action">Отмена</button><button class="primary" id="confirm">Начать заново</button></div>
+</dialog>
+<template id="contacts">
+  <form autocomplete="off" novalidate>
+    <div class="fields">
+      <label><span id="nameLabel">Ваше имя</span><input name="person" required maxlength="70" placeholder="Имя" aria-describedby="err-name"><small id="err-name" role="alert"></small></label>
+      <label>Номер WhatsApp<input name="phone" required maxlength="24" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" aria-describedby="err-phone"><small id="err-phone" role="alert"></small></label>
+    </div>
+    <button type="submit" class="primary">Получить расписание и цены<svg><use href="#send"/></svg></button>
+    <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small>
+    <small class="demo">Демо. Введите вымышленные данные. Заявка никуда не отправится.</small>
+  </form>
+</template>
+</body>
+</html>
