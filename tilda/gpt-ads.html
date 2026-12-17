@@ -135,6 +135,19 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){#ql-ads *,#ql-ads *::after{transition:none!important;animation:none!important}}
 
+/* Qazline photography */
+#ql-ads .art{right:3%;bottom:7%;width:40%;height:86%;aspect-ratio:auto;border-radius:2.15cqw;overflow:hidden;background:#f8d4bd}
+#ql-ads .student{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:center 36%}
+#ql-ads .thanks-photo{display:block;width:100%;height:clamp(125px,31svh,260px);object-fit:cover;object-position:center 26%;border-radius:17px;margin:0 0 20px}
+@media(max-width:760px){
+  #ql-ads .art{right:auto;bottom:auto;height:clamp(54px,calc(100svh - 480px),172px);width:min(55%,220px);margin:10px auto 12px;border-radius:14px}
+  #ql-ads .student{object-position:center 24%}
+}
+@media(max-width:760px) and (max-height:510px){
+  #ql-ads .art{display:block;height:48px;width:108px;margin:2px auto 7px}
+  #ql-ads .actions{padding-bottom:3px}
+}
+
 #ql-ads{min-width:0;background:#fff} #ql-ads [data-ql-parking]{display:none!important}
 #ql-ads .ql-form-mounted,#ql-ads .ql-form-mounted .t-container,#ql-ads .ql-form-mounted .t-col{width:100%;max-width:100%;margin:0;padding:0}
 #ql-ads .ql-form-mounted .t-form__inputsbox{padding:0} #ql-ads .ql-form-mounted input[type="hidden"]{display:none!important}
@@ -179,8 +192,7 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
         <p class="introtext">Для взрослых и детей. Расписание и стоимость занятий пришлём в WhatsApp.</p>
       </div>
       <div class="art" aria-hidden="true">
-        <div class="sun"></div>
-        <img src="https://gilmiyaroff.github.io/qazline-quiz/gpt-ads/assets/student.webp?v=4" class="student" width="1100" height="1100" fetchpriority="high" alt="">
+        <img src="https://gilmiyaroff.github.io/qazline-quiz/media/qazline-11.webp" class="student" width="840" height="1260" fetchpriority="high" alt="">
       </div>
       <div class="actions">
         <div class="buttons">
@@ -382,7 +394,7 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
       show(intro+'<div data-ql-slot></div>'+returnButton);
       bridge.mount(stage.querySelector('[data-ql-slot]'), comment(), () => {
         track('lead_created',{path:direct?'direct':'quiz'});
-        show('<h2 id="qtitle" tabindex="-1">Спасибо! Заявка принята</h2><p>Напишем вам в WhatsApp и пришлём расписание и цены.</p><button class="cta" data-finish>Готово</button>');
+        showThanks(true);
       });
       return;
     }
@@ -409,6 +421,12 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
       // The GitHub preview never sends or stores the form.
       show('<h2 id="qtitle" tabindex="-1">Не удалось отправить заявку</h2><p class="ql-unavailable" role="status">Заявку не удалось отправить. <a href="https://www.qazline.kz/">Свяжитесь с нами через сайт Qazline</a>.</p><button class="cta" data-finish>Готово</button>');
     };
+  }
+  function showThanks(confirmed) {
+    show('<img class="thanks-photo" src="https://gilmiyaroff.github.io/qazline-quiz/media/qazline-13.webp" width="760" height="1140" alt="">'+
+      '<h2 id="qtitle" tabindex="-1" lang="kk">Рақмет!</h2>'+
+      (confirmed ? '<p>Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.</p>' : '')+
+      '<button class="cta" data-finish>Готово</button>');
   }
   function selectProduct() {
     show('<h2 id="qtitle" tabindex="-1">Выберите курс</h2>'+
@@ -454,7 +472,8 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
   quiz.addEventListener('close',()=>{bridge?.unmount();stage.replaceChildren()});
   track('landing_view');
   const preset = params.get('type');
-  if (preset==='adult' || preset==='child') start(preset);
+  if (!bridge && params.get('preview')==='thanks') showThanks(false);
+  else if (preset==='adult' || preset==='child') start(preset);
 })();
 </script>
 </div>

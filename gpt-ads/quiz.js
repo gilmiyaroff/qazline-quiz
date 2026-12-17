@@ -89,7 +89,7 @@
       show(intro+'<div data-ql-slot></div>'+returnButton);
       bridge.mount(stage.querySelector('[data-ql-slot]'), comment(), () => {
         track('lead_created',{path:direct?'direct':'quiz'});
-        show('<h2 id="qtitle" tabindex="-1">Спасибо! Заявка принята</h2><p>Напишем вам в WhatsApp и пришлём расписание и цены.</p><button class="cta" data-finish>Готово</button>');
+        showThanks(true);
       });
       return;
     }
@@ -116,6 +116,12 @@
       // The GitHub preview never sends or stores the form.
       show('<h2 id="qtitle" tabindex="-1">Не удалось отправить заявку</h2><p class="ql-unavailable" role="status">Заявку не удалось отправить. <a href="https://www.qazline.kz/">Свяжитесь с нами через сайт Qazline</a>.</p><button class="cta" data-finish>Готово</button>');
     };
+  }
+  function showThanks(confirmed) {
+    show('<img class="thanks-photo" src="../media/qazline-13.webp" width="760" height="1140" alt="">'+
+      '<h2 id="qtitle" tabindex="-1" lang="kk">Рақмет!</h2>'+
+      (confirmed ? '<p>Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.</p>' : '')+
+      '<button class="cta" data-finish>Готово</button>');
   }
   function selectProduct() {
     show('<h2 id="qtitle" tabindex="-1">Выберите курс</h2>'+
@@ -161,5 +167,6 @@
   quiz.addEventListener('close',()=>{bridge?.unmount();stage.replaceChildren()});
   track('landing_view');
   const preset = params.get('type');
-  if (preset==='adult' || preset==='child') start(preset);
+  if (!bridge && params.get('preview')==='thanks') showThanks(false);
+  else if (preset==='adult' || preset==='child') start(preset);
 })();

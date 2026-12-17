@@ -129,3 +129,10 @@ dialog a{display:inline-block;color:var(--blue);text-decoration:none;margin-top:
 }
 @media(max-height:540px){.welcome .avatar{width:65px;margin-bottom:12px}main.welcome{padding-block:12px 32px}.welcome .choices{margin-top:16px}.hint{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.welcome-photo{display:none}
+.welcome .welcome-photo{display:block;width:clamp(115px,22svh,178px);height:clamp(110px,20svh,158px);object-fit:cover;object-position:center 24%;border-radius:26px;margin:0 auto 22px;background:#fff3e8}
+.welcome #greeting .avatar{display:none}
+.thanks-photo{display:block;width:min(100%,330px);height:clamp(135px,31svh,255px);object-fit:cover;object-position:center 26%;border-radius:22px;margin:14px 0 0 46px}
+@media(max-width:620px){.thanks-photo{margin-left:36px;width:min(calc(100% - 36px),330px)}}
+@media(max-height:540px){.welcome .welcome-photo{height:76px;width:108px;border-radius:15px;margin-bottom:13px}}

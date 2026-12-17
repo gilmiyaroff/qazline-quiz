@@ -5,6 +5,7 @@ const postcss = require('postcss');
 const parse = require('postcss-selector-parser');
 const root = path.dirname(__dirname);
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const media = text => text.replaceAll('../media/','https://gilmiyaroff.github.io/qazline-quiz/media/');
 const write = (file,text) => fs.writeFileSync(path.join(root,file),text);
 const bridge = read('tilda/native-form.js');
 for (const [folder,cssName,jsName,id] of [
@@ -33,7 +34,7 @@ for (const [folder,cssName,jsName,id] of [
       });
     }).processSync(rule.selector);
   });
-  const html=read(folder+'/index.html').split('<body>')[1].split('</body>')[0].replaceAll('assets/',assets).replace(/<template id="contacts">[\s\S]*?<\/template>/,'');
+  const html=media(read(folder+'/index.html').split('<body>')[1].split('</body>')[0]).replaceAll('assets/',assets).replace(/<template id="contacts">[\s\S]*?<\/template>/,'');
   const css=scoped.toString()+'\n'+
     '#'+id+'{min-width:0;background:#fff} #'+id+' [data-ql-parking]{display:none!important}\n'+
     '#'+id+' .ql-form-mounted,#'+id+' .ql-form-mounted .t-container,#'+id+' .ql-form-mounted .t-col{width:100%;max-width:100%;margin:0;padding:0}\n'+
@@ -44,5 +45,5 @@ for (const [folder,cssName,jsName,id] of [
     '#'+id+' .ql-form-mounted form{box-sizing:border-box;max-width:100%;margin:12px 0 0;padding:0;border:0;box-shadow:none}\n';
   write('tilda/'+folder+'.html','<!-- T123: configure the native form record and approved privacy URL. See README.md. -->\n'+
     '<div id="'+id+'" data-tilda-rec="#rec000000000" data-privacy-url="https://example.invalid/privacy">\n<style>\n'+css+
-    '</style>'+html+'<div data-ql-parking hidden></div>\n<script>\n'+bridge+'</script>\n<script>\n'+read(folder+'/'+jsName)+'</script>\n</div>\n');
+    '</style>'+html+'<div data-ql-parking hidden></div>\n<script>\n'+bridge+'</script>\n<script>\n'+media(read(folder+'/'+jsName))+'</script>\n</div>\n');
 }

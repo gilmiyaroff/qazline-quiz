@@ -133,6 +133,13 @@ body:has(#ql-chat dialog[open]){overflow:hidden}
 @media(max-height:540px){#ql-chat .welcome .avatar{width:65px;margin-bottom:12px}#ql-chat main.welcome{padding-block:12px 32px}#ql-chat .welcome .choices{margin-top:16px}#ql-chat .hint{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){#ql-chat *,#ql-chat *::before,#ql-chat *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+#ql-chat .welcome-photo{display:none}
+#ql-chat .welcome .welcome-photo{display:block;width:clamp(115px,22svh,178px);height:clamp(110px,20svh,158px);object-fit:cover;object-position:center 24%;border-radius:26px;margin:0 auto 22px;background:#fff3e8}
+#ql-chat .welcome #greeting .avatar{display:none}
+#ql-chat .thanks-photo{display:block;width:min(100%,330px);height:clamp(135px,31svh,255px);object-fit:cover;object-position:center 26%;border-radius:22px;margin:14px 0 0 46px}
+@media(max-width:620px){#ql-chat .thanks-photo{margin-left:36px;width:min(calc(100% - 36px),330px)}}
+@media(max-height:540px){#ql-chat .welcome .welcome-photo{height:76px;width:108px;border-radius:15px;margin-bottom:13px}}
+
 #ql-chat{min-width:0;background:#fff} #ql-chat [data-ql-parking]{display:none!important}
 #ql-chat .ql-form-mounted,#ql-chat .ql-form-mounted .t-container,#ql-chat .ql-form-mounted .t-col{width:100%;max-width:100%;margin:0;padding:0}
 #ql-chat .ql-form-mounted .t-form__inputsbox{padding:0} #ql-chat .ql-form-mounted input[type="hidden"]{display:none!important}
@@ -161,6 +168,7 @@ body:has(#ql-chat dialog[open]){overflow:hidden}
 <main class="welcome" id="chat" aria-label="Чат с помощником Qazline">
   <div id="thread">
     <div class="turn" id="greeting">
+      <img class="welcome-photo" src="https://gilmiyaroff.github.io/qazline-quiz/media/qazline-11.webp" width="840" height="1260" fetchpriority="high" alt="">
       <div class="agent">
         <div class="avatar" aria-hidden="true"></div>
         <div class="words">
@@ -491,14 +499,21 @@ body:has(#ql-chat dialog[open]){overflow:hidden}
     thread.querySelectorAll('.reply').forEach(btn=>{
       btn.replaceWith(element('span','reply',btn.firstChild.textContent));
     });
+    showThanks(true);
+    track('lead_created',{path:'chat'});
+  }
+  function showThanks(confirmed) {
     const last=element('div','turn incoming');
-    last.append(message(['Рақмет! Заявка принята.','Напишем вам в WhatsApp и пришлём расписание и цены.']));
+    const note=message(['Рақмет!',confirmed?'Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.':'']);
+    note.querySelector('p').lang='kk';
+    const photo=element('img','thanks-photo');
+    photo.src='https://gilmiyaroff.github.io/qazline-quiz/media/qazline-13.webp';photo.width=760;photo.height=1140;photo.alt='';
+    last.append(note,photo);
     const done=element('div','done'), again=element('button','answer','Начать заново');
     again.addEventListener('click',()=>rewind(0,true));
     done.append(again);
     last.append(done);
     thread.append(last);
-    track('lead_created',{path:'chat'});
     reveal(last,true);
   }
   thread.addEventListener('click',e=>{
@@ -520,6 +535,11 @@ body:has(#ql-chat dialog[open]){overflow:hidden}
   };
   (wrapper || document).querySelectorAll('.close,.close-action').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   track('landing_view');
+  if (!bridge && params.get('preview')==='thanks') {
+    root.classList.remove('welcome');
+    thread.replaceChildren();
+    showThanks(false);
+  }
 })();
 </script>
 </div>

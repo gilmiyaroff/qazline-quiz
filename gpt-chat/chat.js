@@ -212,14 +212,21 @@
     thread.querySelectorAll('.reply').forEach(btn=>{
       btn.replaceWith(element('span','reply',btn.firstChild.textContent));
     });
+    showThanks(true);
+    track('lead_created',{path:'chat'});
+  }
+  function showThanks(confirmed) {
     const last=element('div','turn incoming');
-    last.append(message(['Рақмет! Заявка принята.','Напишем вам в WhatsApp и пришлём расписание и цены.']));
+    const note=message(['Рақмет!',confirmed?'Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.':'']);
+    note.querySelector('p').lang='kk';
+    const photo=element('img','thanks-photo');
+    photo.src='../media/qazline-13.webp';photo.width=760;photo.height=1140;photo.alt='';
+    last.append(note,photo);
     const done=element('div','done'), again=element('button','answer','Начать заново');
     again.addEventListener('click',()=>rewind(0,true));
     done.append(again);
     last.append(done);
     thread.append(last);
-    track('lead_created',{path:'chat'});
     reveal(last,true);
   }
   thread.addEventListener('click',e=>{
@@ -241,4 +248,9 @@
   };
   (wrapper || document).querySelectorAll('.close,.close-action').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   track('landing_view');
+  if (!bridge && params.get('preview')==='thanks') {
+    root.classList.remove('welcome');
+    thread.replaceChildren();
+    showThanks(false);
+  }
 })();
