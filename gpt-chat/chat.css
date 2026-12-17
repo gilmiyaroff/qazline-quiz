@@ -1,6 +1,6 @@
 @font-face{font-family:Inter;src:url(assets/Inter_400Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/Inter_700Bold.woff) format("woff");font-weight:700;font-display:swap}
-:root{--ink:#17191f;--sub:#68707d;--blue:#2160d9;--edge:#dfe2e8;--pale:#f2f4f7;--header:calc(72px + env(safe-area-inset-top));font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:white}
+:root{--ink:#2c3360;--sub:#565c74;--blue:#ac4208;--edge:#dfe2e8;--pale:#fff3e8;--header:calc(72px + env(safe-area-inset-top));font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:white}
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
 body{overflow-wrap:anywhere;letter-spacing:-.015em}
@@ -8,7 +8,7 @@ body:has(dialog[open]){overflow:hidden}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{display:inline-flex;justify-content:center;align-items:center;gap:9px;cursor:pointer;touch-action:manipulation;border:none;padding:0;background:none;border-radius:99px;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.975)}
-button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #86b3ff;outline-offset:3px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #da6a2b;outline-offset:3px}
 [tabindex="-1"]:focus{outline:0}
 [hidden]{display:none!important}
 .sr,.icons{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -24,7 +24,7 @@ main{margin:auto;max-width:790px;min-height:calc(100vh - var(--header));min-heig
 main.welcome{display:flex;align-items:center;justify-content:center;text-align:center;max-width:850px;padding:24px 22px max(82px,18svh)}
 #thread{width:100%}
 .agent{display:flex;gap:14px;align-items:flex-start}
-.avatar{background:url(assets/orb.svg) center/contain no-repeat;flex:none;width:32px;height:32px}
+.avatar{background:url(assets/orb.svg?v=3) center/contain no-repeat;flex:none;width:32px;height:32px}
 .welcome .agent{flex-direction:column;align-items:center;gap:0}
 .welcome .avatar{width:clamp(100px,15svh,140px);height:auto;aspect-ratio:1;margin-bottom:29px;animation:float 6s ease-in-out infinite}
 .words{font-size:18px;line-height:1.53;max-width:610px;padding-top:2px}
@@ -55,12 +55,11 @@ form{border-radius:24px;padding:22px;border:1px solid var(--edge);box-shadow:0 5
 .fields{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
 label{font-size:14px;display:block;min-width:0}
 input{display:block;border:1px solid var(--edge);border-radius:13px;padding:13px 14px;line-height:1.4;width:100%;font-size:16px;background:white;margin-top:6px;outline:none}
-input:focus{border-color:#3670dc;box-shadow:0 0 0 3px #dbeaff}
+input:focus{border-color:#ac4208;box-shadow:0 0 0 3px #fff0e4}
 input[aria-invalid=true]{border-color:#bd3939}
 small{display:block;line-height:1.45;color:var(--sub);font-size:12px;margin-top:12px}
 small:empty{display:none}
 label small{color:#ae2929;margin-top:5px}
-.demo{color:#72522a;margin-top:6px}
 .primary{width:100%;min-height:50px;background:var(--ink);color:white;padding:12px 16px;line-height:1.35;margin-top:19px;letter-spacing:-.02em}
 .primary svg{width:18px;stroke-width:2.3}
 .done .answer{margin-top:16px}
@@ -82,9 +81,9 @@ dialog a{display:inline-block;color:var(--blue);text-decoration:none;margin-top:
 @keyframes pulse{from{opacity:.3;transform:translateY(1px)}to{opacity:1;transform:translateY(-3px)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-7deg)}}
 @media(hover:hover){
-  .answer:hover{background:#f2f7ff;border-color:#b9d1fc;box-shadow:0 3px 12px #2563eb0e}
+  .answer:hover{background:#fff6ee;border-color:#ffd2ae;box-shadow:0 3px 12px #2563eb0e}
   header button:hover,.close:hover,.reply:enabled:hover{background:#edeff3}
-  .primary:hover{background:#343843}
+  .primary:hover{background:#1c2040}
 }
 @media(max-width:620px){
   :root{--header:calc(62px + env(safe-area-inset-top))}

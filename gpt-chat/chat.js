@@ -1,6 +1,8 @@
 (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
+  const wrapper = document.getElementById('ql-chat');
+  const bridge = wrapper?.qlTilda;
+  const $ = s => (wrapper || document).querySelector(s);
   const root = $('#chat'), thread = $('#thread'), initial = $('#greeting').cloneNode(true);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -40,7 +42,7 @@
   function product() { return answers.length ? (answers[0] ? 'child' : 'adult') : 'unknown'; }
   function track(event,extra={}) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event,landing_variant:'gpt-chat',product:product(),demo:true,...extra});
+    window.dataLayer.push({event,landing_variant:'gpt-chat',product:product(),demo:!bridge,...extra});
   }
   function preface(index) {
     if (index===1 && answers[0]===0) return 'Давайте подберём курс под вашу цель.';
@@ -138,6 +140,7 @@
     },reduce.matches ? 0 : 410);
   }
   function rewind(i,keyboard) {
+    bridge?.unmount();
     clearTimeout(timer);
     $('#announce').textContent='';
     busy=false;
@@ -166,6 +169,15 @@
     const slot=['утренние занятия','дневные занятия','вечерние занятия','занятия в разное время'][answers[5]];
     const method=['в группе','с преподавателем один на один','в группе и индивидуально'][answers[4]];
     turn.append(message(['Подберём '+who+' '+slot+' '+method+'.','Куда прислать расписание и цены в WhatsApp?']));
+    if (bridge) {
+      const target = element('div','ql-native-slot');
+      turn.append(target);
+      // Mount only once the asynchronously created turn is part of the thread.
+      queueMicrotask(() => {
+        if (turn.isConnected) bridge.mount(target, comment(), () => complete(turn));
+      });
+      return turn;
+    }
     turn.append($('#contacts').content.cloneNode(true));
     if(answers[0]===1) turn.querySelector('#nameLabel').textContent='Имя родителя';
     const form=turn.querySelector('form');
@@ -184,26 +196,31 @@
       error(person,validName?'':'Укажите имя.');
       error(phone,validPhone?'':'Проверьте номер, например +7 (700) 123-45-67.');
       if(!validName||!validPhone) return (validName?phone:person).focus();
-      // Local preview only. No contact data is transmitted or retained.
-      finished=true;
       form.reset();
-      form.remove();
-      thread.querySelectorAll('.reply').forEach(btn=>{
-        btn.replaceWith(element('span','reply',btn.firstChild.textContent));
-      });
-      const last=element('div','turn incoming');
-      last.append(message(['Рақмет! Подбор завершён.','Это демо. Контакты не сохранены, заявка не отправлена.']));
-      const done=element('div','done'), details=element('details');
-      details.append(element('summary','','Ответы для менеджера'),element('p','',comment()));
-      const again=element('button','answer','Начать заново');
-      again.addEventListener('click',()=>rewind(0,true));
-      done.append(details,again);
-      last.append(done);
-      thread.append(last);
-      track('quiz_demo_submit');
-      reveal(last,true);
+      form.replaceWith(message(['Сейчас не получилось отправить заявку. Свяжитесь с нами через сайт Qazline.']));
+      const link=element('a','answer','Перейти на сайт Qazline');
+      link.href='https://www.qazline.kz/';
+      turn.append(link);
+      reveal(turn,true);
     });
     return turn;
+  }
+  function complete(turn) {
+    finished=true;
+    bridge.unmount();
+    turn.querySelector('.ql-native-slot')?.remove();
+    thread.querySelectorAll('.reply').forEach(btn=>{
+      btn.replaceWith(element('span','reply',btn.firstChild.textContent));
+    });
+    const last=element('div','turn incoming');
+    last.append(message(['Рақмет! Заявка принята.','Напишем вам в WhatsApp и пришлём расписание и цены.']));
+    const done=element('div','done'), again=element('button','answer','Начать заново');
+    again.addEventListener('click',()=>rewind(0,true));
+    done.append(again);
+    last.append(done);
+    thread.append(last);
+    track('lead_created',{path:'chat'});
+    reveal(last,true);
   }
   thread.addEventListener('click',e=>{
     const btn=e.target.closest('button');
@@ -222,6 +239,6 @@
     track('quiz_restart');
     rewind(0,true);
   };
-  document.querySelectorAll('.close,.close-action').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  (wrapper || document).querySelectorAll('.close,.close-action').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   track('landing_view');
 })();

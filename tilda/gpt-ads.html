@@ -1,0 +1,460 @@
+<!-- T123: configure the native form record and approved privacy URL. See README.md. -->
+<div id="ql-ads" data-tilda-rec="#rec000000000" data-privacy-url="https://example.invalid/privacy">
+<style>
+@font-face{font-family:QLInter;src:url(https://gilmiyaroff.github.io/qazline-quiz/gpt-ads/assets/Inter_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:QLInter;src:url(https://gilmiyaroff.github.io/qazline-quiz/gpt-ads/assets/Inter_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+#ql-ads{--ink:#2c3360;--orange:#ef630e;--paper:#fff3e8;--gray:#565c74;color:var(--ink);font:16px/1.45 QLInter,Arial,sans-serif}
+#ql-ads *{box-sizing:border-box}
+#ql-ads,#ql-ads h1,#ql-ads h2,#ql-ads p{margin:0}
+body:has(#ql-ads dialog[open]){overflow:hidden}
+#ql-ads button,#ql-ads input{font:inherit;color:inherit}
+#ql-ads button,#ql-ads summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ql-ads button{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;transition:background .18s,color .18s,transform .18s}
+#ql-ads button:focus-visible,#ql-ads summary:focus-visible{outline:3px solid #6975bf;outline-offset:4px}
+#ql-ads [tabindex="-1"]:focus{outline:0}
+#ql-ads [hidden]{display:none!important}
+#ql-ads .symbols{position:absolute;width:0;height:0}
+#ql-ads .icon,#ql-ads .facts svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#ql-ads .icon{width:1.3em;height:1.3em;flex:none}
+#ql-ads .page{margin:auto;width:min(92%,1350px);container-type:inline-size}
+#ql-ads header,#ql-ads nav,#ql-ads .buttons,#ql-ads .duration,#ql-ads .eyebrow,#ql-ads .facts,#ql-ads .facts>div{display:flex;align-items:center}
+#ql-ads header{height:clamp(82px,12svh,118px);justify-content:space-between;padding:0 3.5%}
+#ql-ads .brand{width:clamp(136px,13.3cqw,178px);height:auto}
+#ql-ads nav{gap:3cqw;font-size:clamp(14px,1.25cqw,17px);letter-spacing:-.03em}
+#ql-ads nav button{gap:9px;min-height:44px;letter-spacing:inherit}
+#ql-ads nav button:last-child{border:1px solid #dcdde5;border-radius:99px;padding:0 20px}
+#ql-ads .hero{isolation:isolate;position:relative;overflow:hidden;background:var(--paper);border-radius:3cqw;display:grid;grid-template-columns:53% 47%;grid-template-rows:auto auto;padding:5.2cqw 0 4.8cqw 5.5cqw}
+#ql-ads .intro,#ql-ads .actions{z-index:1;grid-column:1}
+#ql-ads .eyebrow,#ql-ads .duration{gap:.55em;letter-spacing:-.02em}
+#ql-ads .eyebrow{font-size:1.39cqw;font-weight:700}
+#ql-ads .eyebrow svg{color:var(--orange);width:1.45em;height:1.45em}
+#ql-ads h1{font-size:6.82cqw;line-height:1.035;letter-spacing:-.061em;margin:1.6cqw 0 1.95cqw -.05em}
+#ql-ads h1>span{color:var(--orange);white-space:nowrap}
+#ql-ads .introtext{font-size:1.69cqw;letter-spacing:-.026em;max-width:36cqw;line-height:1.47;text-wrap:balance}
+#ql-ads .buttons{gap:1.05cqw;margin-top:2.55cqw;flex-wrap:wrap}
+#ql-ads .cta{background:var(--orange);font-weight:700;color:white;gap:1.7em;letter-spacing:-.025em;font-size:1.52cqw;min-height:5.15cqw;padding:0 2cqw;border-radius:1.38cqw}
+#ql-ads .cta .icon{transition:transform .18s;stroke-width:2.2}
+#ql-ads .child{background:var(--ink)}
+#ql-ads .duration{font-size:max(13px,1.17cqw);color:var(--gray);margin-top:1.35cqw}
+#ql-ads .art{position:absolute;right:1%;bottom:0;width:49%;aspect-ratio:1}
+#ql-ads .sun{width:91%;height:91%;position:absolute;bottom:-8%;left:4.5%;border-radius:50%;background:#ffd2ae}
+#ql-ads .student{position:absolute;bottom:-1%;left:4.5%;width:91%;height:auto}
+#ql-ads .facts{margin:0 auto clamp(16px,3svh,32px);width:88%;justify-content:space-around}
+#ql-ads .facts>div{justify-content:center;flex:1;gap:1.6cqw}
+#ql-ads .facts svg{width:4cqw;stroke:var(--orange);stroke-width:3.2}
+#ql-ads .facts p{color:var(--gray);letter-spacing:-.023em;font-size:1.33cqw}
+#ql-ads .facts b{display:block;font-size:2.38cqw;line-height:1.2;color:var(--ink);letter-spacing:-.05em;margin-bottom:.14em}
+@media(hover:hover){
+  #ql-ads nav button:hover,#ql-ads .back:hover,#ql-ads summary:hover{color:#ca4c00}
+  #ql-ads .cta:hover{background:#d64f00;transform:translateY(-2px)}
+  #ql-ads .child:hover{background:#1c2040}
+  #ql-ads .cta:hover .icon{transform:translateX(4px)}
+  #ql-ads .choice:hover{background:var(--paper);border-color:var(--orange)}
+  #ql-ads .close:hover{background:#e7e9f1}
+}
+#ql-ads button:active{transform:scale(.98)}
+#ql-ads dialog{color:var(--ink);background:white;border:0;border-radius:28px;padding:40px;width:min(540px,94vw);max-height:92svh;margin:auto;box-shadow:0 20px 100px #1c204026;overscroll-behavior:contain}
+#ql-ads dialog::backdrop{background:#15193370;backdrop-filter:blur(5px)}
+#ql-ads dialog[open]{animation:ql-appear .2s ease-out}
+@keyframes ql-appear{from{opacity:0;transform:translateY(10px)}}
+#ql-ads .close{width:38px;height:38px;border-radius:50%;background:#f4f6fa;position:absolute;right:20px;top:20px}
+#ql-ads h2{font-size:clamp(26px,4vw,34px);line-height:1.13;letter-spacing:-.047em;margin-bottom:22px;text-wrap:balance}
+#ql-ads #ititle{padding-right:26px;margin-top:16px}
+#ql-ads h3{font-size:18px;letter-spacing:-.03em;margin:22px 0 5px}
+#ql-ads dialog p{line-height:1.5;color:var(--gray);letter-spacing:-.015em}
+#ql-ads dialog .cta{width:100%;font-size:17px;min-height:56px;border-radius:15px;gap:12px;margin-top:24px;padding:10px}
+#ql-ads summary{font-weight:bold;padding:17px 28px 17px 0;list-style:none;position:relative;letter-spacing:-.025em}
+#ql-ads summary::-webkit-details-marker{display:none}
+#ql-ads summary:after{content:"+";position:absolute;right:4px;top:11px;font-size:24px;color:var(--orange)}
+#ql-ads details[open] summary:after{content:"−"}
+#ql-ads details p{padding-bottom:16px}
+#ql-ads .step{display:flex;align-items:center;gap:12px;margin:-10px 30px 22px 0;font-size:14px;min-height:32px;font-weight:bold}
+#ql-ads .step span{color:#bd4800}
+#ql-ads .choice{border:1px solid #dcdde6;border-radius:15px;padding:15px 18px;min-height:60px;display:flex;justify-content:space-between;text-align:left;gap:10px;width:100%;margin:10px 0;font-size:17px;letter-spacing:-.025em}
+#ql-ads .choice .icon{color:var(--orange)}
+#ql-ads .choice[aria-pressed=true]{border-color:var(--orange);background:var(--paper)}
+#ql-ads .back{gap:6px;font-size:15px;min-height:44px;margin:6px 0 -12px;color:var(--gray)}
+#ql-ads .back svg{transform:rotate(180deg)}
+#ql-ads .result{font-size:15px;background:var(--paper);color:var(--ink);padding:16px;border-radius:15px;margin:-6px 0 14px}
+#ql-ads label{display:block;margin:15px 0 5px;font-size:14px;font-weight:700}
+#ql-ads input{display:block;border:1px solid #ccced8;width:100%;border-radius:13px;padding:14px;font-size:16px}
+#ql-ads input:focus{outline:2px solid var(--orange);outline-offset:1px}
+#ql-ads small{display:block;color:var(--gray);margin-top:10px;font-size:12px}
+@media(max-width:950px) and (min-width:761px){
+  #ql-ads .eyebrow,#ql-ads .cta,#ql-ads .facts p{font-size:1.65cqw}
+  #ql-ads .cta{min-height:6.1cqw}
+  #ql-ads .introtext{font-size:1.95cqw;max-width:42cqw}
+  #ql-ads .facts{width:98%}
+}
+@media(max-width:760px){
+  #ql-ads .page{width:min(100% - 24px,430px)}
+  #ql-ads header{height:clamp(52px,8svh,72px);padding:env(safe-area-inset-top) 2% 0;box-sizing:content-box}
+  #ql-ads .brand{width:clamp(115px,33cqw,145px)}
+  #ql-ads nav button:first-child{display:none}
+  #ql-ads nav button:last-child{font-size:13px;padding:0 12px;gap:6px;min-height:38px}
+  #ql-ads .hero{grid-template-columns:100%;grid-template-rows:auto auto auto;text-align:center;padding:clamp(14px,3svh,30px) 0 0;border-radius:26px}
+  #ql-ads .eyebrow,#ql-ads .duration,#ql-ads .buttons{justify-content:center}
+  #ql-ads .eyebrow{font-size:clamp(13px,3.7cqw,16px)}
+  #ql-ads h1{font-size:clamp(34px,11.6cqw,58px);margin:2.5cqw 0 3cqw}
+  #ql-ads .introtext{max-width:90%;font-size:clamp(15px,4.27cqw,19px);margin:auto;line-height:1.4;text-wrap:balance}
+  #ql-ads .art{position:relative;grid-row:3;margin:8px auto 0;right:auto;width:min(68%,24svh,230px,max(0px,calc(100svh - 565px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));overflow:hidden}
+  #ql-ads .buttons{display:grid;gap:8px;margin:clamp(12px,2.35svh,22px) auto 0;width:min(88%,330px)}
+  #ql-ads .hero .cta{min-height:clamp(44px,7svh,54px);border-radius:13px;font-size:clamp(15px,4.05cqw,19px);gap:10px;padding:6px 12px}
+  #ql-ads .duration{margin:8px 0 10px;font-size:13px}
+  #ql-ads .facts{width:100%;margin:3px auto 12px;align-items:stretch;gap:5px}
+  #ql-ads .facts>div{justify-content:center;text-align:center;background:#fff6ed;border-radius:12px;padding:7px 2px}
+  #ql-ads .facts svg{display:none}
+  #ql-ads .facts b{font-size:clamp(19px,5.4cqw,24px)}
+  #ql-ads .facts p{font-size:clamp(12px,3.25cqw,15px);line-height:1.3;max-width:30cqw}
+}
+@media(max-width:540px){
+  #ql-ads dialog{padding:28px 20px;border-radius:22px}
+  #ql-ads .close{top:14px;right:14px;width:34px;height:34px}
+  #ql-ads .step{font-size:13px;gap:8px}
+  #ql-ads .choice{padding:14px;font-size:16px;min-height:54px}
+  #ql-ads dialog p{font-size:15px}
+}
+@media(max-width:365px){
+  #ql-ads nav button:last-child{padding:0 9px;font-size:12px}
+  #ql-ads .hero .cta{gap:5px;padding:0 10px}
+  #ql-ads .introtext{font-size:14px}
+}
+@media(max-width:760px) and (max-height:600px){
+  #ql-ads .actions{padding-bottom:4px}
+}
+@media(max-width:760px) and (max-height:540px){
+  #ql-ads header{height:46px}
+  #ql-ads .facts{margin-bottom:7px}
+  #ql-ads .facts>div{padding-block:4px}
+  #ql-ads .hero{padding-top:10px}
+  #ql-ads h1{font-size:clamp(30px,10.2cqw,39px);margin:6px 0}
+  #ql-ads .introtext{font-size:clamp(14px,4cqw,16px)}
+  #ql-ads .duration{margin-bottom:6px}
+  #ql-ads .art{display:none}
+  #ql-ads .actions{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){#ql-ads *,#ql-ads *::after{transition:none!important;animation:none!important}}
+
+#ql-ads{min-width:0;background:#fff} #ql-ads [data-ql-parking]{display:none!important}
+#ql-ads .ql-form-mounted,#ql-ads .ql-form-mounted .t-container,#ql-ads .ql-form-mounted .t-col{width:100%;max-width:100%;margin:0;padding:0}
+#ql-ads .ql-form-mounted .t-form__inputsbox{padding:0} #ql-ads .ql-form-mounted input[type="hidden"]{display:none!important}
+#ql-ads .ql-consent,#ql-ads .ql-unavailable{font-size:13px;line-height:1.5;margin:12px 0;color:#565c74}
+#ql-ads .ql-consent a,#ql-ads .ql-unavailable a{color:#a23d05;text-decoration:underline}
+#ql-ads .ql-native-slot{margin:18px 0 0 46px;max-width:560px} @media(max-width:620px){#ql-ads .ql-native-slot{margin-left:0}}
+#ql-ads .ql-form-mounted form{box-sizing:border-box;max-width:100%;margin:12px 0 0;padding:0;border:0;box-shadow:none}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="3"/><path d="m15.5 10 5.1-3.1c.7-.4 1.4 0 1.4.8v8.6c0 .8-.7 1.2-1.4.8L15.5 14"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.1.7-1.6 1-1.6 2M12 17v-.12"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<div class="page">
+  <header>
+    <img class="brand" src="https://gilmiyaroff.github.io/qazline-quiz/gpt-ads/assets/qazline.png" alt="Qazline" width="578" height="191">
+    <nav aria-label="Об обучении">
+      <button data-info="classes">Как проходят уроки</button>
+      <button data-info="faq"><svg class="icon"><use href="#help"/></svg>Вопросы и ответы</button>
+    </nav>
+  </header>
+  <main>
+    <section class="facts" aria-label="Об онлайн-школе Qazline">
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="23" cy="17" r="9"/><path d="M6 45v-4c0-13 34-13 34 0v4M38 9c9 2 9 14 0 16m5 7q8 2 8 9v4"/></svg>
+        <p><b>7 000+</b>учеников</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="7" width="46" height="34" rx="6"/><path d="M20 49h16m-8-8v8M24 17l11 7-11 7Z"/></svg>
+        <p><b>400+</b>интерактивных уроков</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="33" width="9" height="15" rx="2"/><rect x="23" y="21" width="9" height="27" rx="2"/><rect x="40" y="8" width="9" height="40" rx="2"/></svg>
+        <p><b>А1–В2</b>группы по уровню</p>
+      </div>
+    </section>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="eyebrow"><svg class="icon"><use href="#camera"/></svg>Онлайн с преподавателем</div>
+        <h1 id="title" tabindex="-1">Заговорите<br><span>на казахском</span></h1>
+        <p class="introtext">Для взрослых и детей. Расписание и стоимость занятий пришлём в WhatsApp.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="sun"></div>
+        <img src="https://gilmiyaroff.github.io/qazline-quiz/gpt-ads/assets/student.webp?v=4" class="student" width="1100" height="1100" fetchpriority="high" alt="">
+      </div>
+      <div class="actions">
+        <div class="buttons">
+          <button class="cta" data-direct>Оставить контакт<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="cta child" data-select>Ответить на 5 вопросов<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="quiz" aria-labelledby="qtitle">
+  <button class="close" aria-label="Закрыть подбор"><svg class="icon"><use href="#cross"/></svg></button>
+  <div id="stage"></div>
+</dialog>
+<dialog id="info" aria-labelledby="ititle">
+  <button class="close" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button>
+  <h2 id="ititle">Как проходят уроки</h2>
+  <div id="explain">
+    <h3>Встречаемся по видеосвязи</h3>
+    <p>Подключайтесь с телефона или компьютера. Можно заниматься в группе своего уровня или один на один с преподавателем.</p>
+    <h3>Говорим с первого занятия</h3>
+    <p>Например, учимся заказывать в кафе. Преподаватель играет бариста, а вы просите чай и уточняете цену. Потом меняемся ролями.</p>
+    <h3>Практикуемся между уроками</h3>
+    <p>Повторяйте темы на платформе и задавайте вопросы преподавателю в чате.</p>
+  </div>
+  <div id="questions">
+    <details><summary>Можно начать с нуля?</summary><p>Да. Начнём с простых фраз, чтобы вы могли поздороваться, представиться и задать первый вопрос.</p></details>
+    <details><summary>Есть занятия для детей?</summary><p>Да, для дошкольников и школьников. Учитываем возраст, знание языка и цель занятий, например подготовку к школе или общение с близкими.</p></details>
+    <details><summary>Сколько стоит обучение?</summary><p>Стоимость зависит от программы и формата занятий. Оставьте контакт или пройдите короткий тест, чтобы получить цены в WhatsApp.</p></details>
+    <details><summary>Как узнать расписание?</summary><p>Оставьте контакт, и менеджер пришлёт доступное расписание в WhatsApp. В тесте можно указать удобное время.</p></details>
+    <details><summary>Как проходят уроки?</summary><p>Онлайн, с преподавателем в группе или индивидуально. На уроках разыгрываем диалоги из жизни, а между встречами можно повторять материал на платформе.</p></details>
+  </div>
+  <button class="cta" id="choose">Подобрать курс<svg class="icon"><use href="#arrow"/></svg></button>
+</dialog>
+<div data-ql-parking hidden></div>
+<script>
+(() => {
+  'use strict';
+  const root=document.currentScript.parentElement;
+  const parking=root.querySelector('[data-ql-parking]');
+  const selector=root.dataset.tildaRec;
+  let policy;
+  try {
+    const url=new URL(root.dataset.privacyUrl);
+    if(url.protocol==='https:' && url.hostname!=='example.invalid') policy=url.href;
+  } catch {}
+  let record,form,field,active=null;
+  const noForm='<p class="ql-unavailable" role="status">Сейчас оставить заявку здесь не получится. <a href="https://www.qazline.kz/">Перейти на сайт Qazline</a></p>';
+  const getRecord=()=>/^#rec[0-9]+$/.test(selector || '') ? document.querySelector(selector) : null;
+  const recordStyle=document.createElement('style');
+  if(/^#rec[0-9]+$/.test(selector || '')) {
+    recordStyle.textContent=selector+':not(.ql-form-mounted){display:none!important}';
+    root.append(recordStyle);
+  }
+  function setup() {
+    if(form) return true;
+    record=getRecord();
+    if(!record || root.contains(record) || record.contains(root)) return false;
+    const forms=record.querySelectorAll('form.js-form-proccess');
+    if(forms.length!==1) return false;
+    const candidate=forms[0];
+    const hidden=candidate.querySelector('input[type="hidden"][name="comment"]');
+    if(!hidden || !policy) return false;
+    form=candidate; field=hidden;
+    const consent=document.createElement('p');
+    consent.className='ql-consent';
+    consent.append('Нажимая кнопку, вы соглашаетесь с ');
+    const link=document.createElement('a'); link.href=policy;link.target='_blank';link.rel='noopener noreferrer';link.textContent='политикой обработки персональных данных';
+    consent.append(link,' для связи с вами.');
+    form.append(consent);
+    const sync=()=>{if(active?.target.contains(record)) field.value=active.note};
+    form.addEventListener('click',sync,true);
+    form.addEventListener('submit',e=>{
+      if(!active?.target.contains(record) || active.completed) {e.preventDefault();e.stopImmediatePropagation();return}
+      sync();
+    },true);
+    form.addEventListener('tildaform:aftersuccess',()=>{
+      if(!active || active.completed) return;
+      active.completed=true;
+      const onSuccess=active.onSuccess;
+      // Let Tilda finish its native post-submit handling before changing the DOM.
+      setTimeout(()=>onSuccess(),0);
+    });
+    parking.append(record);
+    return true;
+  }
+  function unmount() {
+    active=null;
+    if(!form) return;
+    form.reset();
+    field.value='';
+    record.classList.remove('ql-form-mounted');
+    parking.append(record);
+  }
+  function mount(target,note,onSuccess) {
+    unmount();
+    if(!setup()) { target.innerHTML=noForm; return false }
+    active={target,note,onSuccess,completed:false};
+    field.value=note;
+    record.classList.add('ql-form-mounted');
+    target.append(record);
+    return true;
+  }
+  root.qlTilda={mount,unmount};
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const quiz = $('#quiz'), info = $('#info'), stage = $('#stage');
+  const bridge = document.getElementById('ql-ads')?.qlTilda;
+  const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
+  const back = '<button class="back" type="button" data-back>'+arrow+'Назад</button>';
+  const params = new URLSearchParams(location.search);
+  const attribution = {};
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','oppref']) {
+    const value = params.get(key);
+    if (value) attribution[key] = value.slice(0,300).replace(/[\r\n]/g,' ');
+  }
+
+  const when = ['Время','Когда удобнее заниматься?',['Утром','Днём','Вечером','Расписание гибкое']];
+  const format = ['Формат','Какой формат вам ближе?',['В группе своего уровня','Один на один с преподавателем','Хочу сравнить оба варианта']];
+  const questions = {
+    adult: [
+      ['Цель','Где вы хотите говорить по-казахски?',['В повседневной жизни','На работе с коллегами и клиентами','Дома с родными','Везде, где есть возможность']],
+      ['Уровень','Как у вас сейчас с казахским?',['Начинаю с нуля','Понимаю, но отвечаю по-русски','Могу поддержать простой разговор','Говорю и хочу звучать естественнее']],
+      ['Трудности','Что сейчас сложнее всего?',['Не знаю, с чего начать','Трудно подобрать слова','Боюсь ошибиться','Не с кем практиковаться']],
+      format, when
+    ],
+    child: [
+      ['Возраст','Сколько лет ребёнку?',['До 6 лет','6–9 лет','10–13 лет','14 лет и старше']],
+      ['Цель','Что важнее всего для ребёнка?',['Разговаривать с близкими','Лучше понимать уроки в школе','Подготовиться к казахской школе','Общаться с друзьями']],
+      ['Уровень','Как у ребёнка с казахским?',['Пока не знает язык','Знает отдельные слова','Понимает, но отвечает по-русски','Уже говорит простыми фразами']],
+      format, when
+    ]
+  };
+  const examples = {
+    adult: [
+      'В кафе попробуйте заказать чай. «Бір шай беріңізші» — «Дайте, пожалуйста, один чай».',
+      'На работе предложите созвон. «Қашан сөйлесе аламыз?» — «Когда мы можем поговорить?»',
+      'Спросите близкого человека за ужином. «Күнің қалай өтті?» — «Как прошёл твой день?»',
+      'Начните знакомство с вопроса. «Сіз қай қаладансыз?» — «Вы из какого города?»'
+    ],
+    child: [
+      'Предложите ребёнку позвать бабушку на чай. «Әже, шай ішесіз бе?» — «Бабушка, будете чай?»',
+      'Потренируйте просьбу на уроке. «Қайталаңызшы» — «Повторите, пожалуйста».',
+      'Поиграйте в школу. Спросите «Қалам қайда?» — «Где ручка?» Пусть ребёнок найдёт её и ответит «Міне!» — «Вот!»',
+      'Попробуйте вместе пригласить друга в игру. «Бірге ойнайық!» — «Давай поиграем вместе!»'
+    ]
+  };
+  const labels = {adult:'Для взрослых',child:'Для детей'};
+  let type, step, answers, direct = false;
+  function track(event, data = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event, demo:!bridge, landing_variant:'gpt-ads', product:type || 'unknown', ...data});
+  }
+  function show(markup) {
+    bridge?.unmount();
+    stage.innerHTML = markup;
+    if (!quiz.open) quiz.showModal();
+    quiz.scrollTop = 0;
+    $('#qtitle').focus({preventScroll:true});
+  }
+  function start(product) {
+    direct = false;
+    type = product;
+    step = 0;
+    answers = [];
+    track('quiz_start');
+    render();
+  }
+  function render() {
+    const list = questions[type];
+    const last = step === list.length;
+    const head = '<div class="step">'+labels[type]+'<span>'+(last?'Ваш результат':(step+1)+' из '+list.length)+'</span></div>';
+    if (last) return contacts(head);
+    const [,title,options] = list[step];
+    show(head+'<h2 id="qtitle" tabindex="-1">'+title+'</h2>'+
+      options.map((text,i)=>'<button class="choice" data-index="'+i+'" aria-pressed="'+(answers[step]===i)+'">'+text+arrow+'</button>').join('')+back);
+  }
+  function comment() {
+    return ['Заявка с посадочной GPT Ads',direct ? 'Оставил контакт без теста' : labels[type],
+      ...(direct ? [] : questions[type].map(([field,,options],i)=>field+': '+options[answers[i]])),
+      ...Object.entries(attribution).map(([key,value])=>key+': '+value)
+    ].join('\n');
+  }
+  function contacts(head) {
+    const caption = direct ? 'Оставьте контакт' : ['Занятия в группе','Индивидуальные занятия','Группа или индивидуально'][answers[3]];
+    const demo = direct ? '' : examples[type][answers[type==='adult'?0:1]];
+    const intro = head+'<h2 id="qtitle" tabindex="-1">'+caption+'</h2>'+
+      (demo ? '<p class="result">'+demo+'</p>' : '')+
+      '<p>Пришлём в WhatsApp расписание и стоимость '+(!direct && answers[3]===2?'обоих форматов.':'занятий.')+'</p>';
+    const returnButton = direct ? '<button class="back" type="button" data-finish>'+arrow+'Назад</button>' : back;
+    if (bridge) {
+      show(intro+'<div data-ql-slot></div>'+returnButton);
+      bridge.mount(stage.querySelector('[data-ql-slot]'), comment(), () => {
+        track('lead_created',{path:direct?'direct':'quiz'});
+        show('<h2 id="qtitle" tabindex="-1">Спасибо! Заявка принята</h2><p>Напишем вам в WhatsApp и пришлём расписание и цены.</p><button class="cta" data-finish>Готово</button>');
+      });
+      return;
+    }
+    show(intro+
+      '<form autocomplete="off"><label for="name">'+(type==='child'?'Имя родителя':'Ваше имя')+'</label>'+
+      '<input id="name" name="person" required maxlength="70" placeholder="Имя">'+
+      '<label for="phone">Номер WhatsApp</label>'+
+      '<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required>'+
+      '<button class="cta" type="submit">Получить расписание и цены'+arrow+'</button>'+
+      '<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small></form>'+returnButton);
+    const person = $('#name'), phone = $('#phone');
+    for (const input of [person,phone]) input.oninput = () => input.setCustomValidity('');
+    stage.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      if (!/\p{L}/u.test(person.value)) {
+        person.setCustomValidity('Укажите имя.');
+        return person.reportValidity();
+      }
+      const digits = phone.value.replace(/\D/g,'');
+      if (!/^\+?[\d()\s-]+$/.test(phone.value.trim()) || !/^(?:[78])?\d{10}$/.test(digits)) {
+        phone.setCustomValidity('Укажите номер с кодом +7, например +7 (700) 123-45-67.');
+        return phone.reportValidity();
+      }
+      // The GitHub preview never sends or stores the form.
+      show('<h2 id="qtitle" tabindex="-1">Не удалось отправить заявку</h2><p class="ql-unavailable" role="status">Заявку не удалось отправить. <a href="https://www.qazline.kz/">Свяжитесь с нами через сайт Qazline</a>.</p><button class="cta" data-finish>Готово</button>');
+    };
+  }
+  function selectProduct() {
+    show('<h2 id="qtitle" tabindex="-1">Выберите курс</h2>'+
+      Object.entries(labels).map(([key,title])=>'<button class="choice" data-start="'+key+'">'+title+arrow+'</button>').join(''));
+  }
+  document.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const data = button.dataset;
+    if (data.info) {
+      const faq = data.info === 'faq';
+      $('#ititle').textContent = button.textContent;
+      $('#questions').hidden = !faq;
+      $('#explain').hidden = faq;
+      info.showModal();
+      info.scrollTop = 0;
+    } else if (button.id==='choose') {
+      info.close();
+      selectProduct();
+    } else if (button.matches('.close,[data-finish]')) {
+      button.closest('dialog').close();
+    } else if ('direct' in data) {
+      direct = true;
+      type = undefined;
+      track('direct_start');
+      contacts('');
+    } else if ('select' in data) {
+      selectProduct();
+    } else if (data.start) {
+      start(data.start);
+    } else if ('index' in data) {
+      answers[step] = Number(data.index);
+      step++;
+      track('quiz_step_'+step,{step});
+      if (step === questions[type].length) track('quiz_complete');
+      render();
+    } else if ('back' in data) {
+      if (step===0) return selectProduct();
+      step--;
+      render();
+    }
+  });
+  quiz.addEventListener('close',()=>{bridge?.unmount();stage.replaceChildren()});
+  track('landing_view');
+  const preset = params.get('type');
+  if (preset==='adult' || preset==='child') start(preset);
+})();
+</script>
+</div>

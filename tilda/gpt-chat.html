@@ -1,0 +1,525 @@
+<!-- T123: configure the native form record and approved privacy URL. See README.md. -->
+<div id="ql-chat" data-tilda-rec="#rec000000000" data-privacy-url="https://example.invalid/privacy">
+<style>
+@font-face{font-family:QLInter;src:url(https://gilmiyaroff.github.io/qazline-quiz/gpt-chat/assets/Inter_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:QLInter;src:url(https://gilmiyaroff.github.io/qazline-quiz/gpt-chat/assets/Inter_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+#ql-chat{--ink:#2c3360;--sub:#565c74;--blue:#ac4208;--edge:#dfe2e8;--pale:#fff3e8;--header:calc(72px + env(safe-area-inset-top));font:16px/1.5 QLInter,system-ui,sans-serif;color:var(--ink);background:white}
+#ql-chat *{box-sizing:border-box}
+#ql-chat,#ql-chat h1,#ql-chat h2,#ql-chat h3,#ql-chat p{margin:0}
+#ql-chat{overflow-wrap:anywhere;letter-spacing:-.015em}
+body:has(#ql-chat dialog[open]){overflow:hidden}
+#ql-chat button,#ql-chat input{font:inherit;color:inherit;letter-spacing:inherit}
+#ql-chat button{display:inline-flex;justify-content:center;align-items:center;gap:9px;cursor:pointer;touch-action:manipulation;border:none;padding:0;background:none;border-radius:99px;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;-webkit-tap-highlight-color:transparent}
+#ql-chat button:active{transform:scale(.975)}
+#ql-chat button:focus-visible,#ql-chat summary:focus-visible,#ql-chat a:focus-visible{outline:3px solid #da6a2b;outline-offset:3px}
+#ql-chat [tabindex="-1"]:focus{outline:0}
+#ql-chat [hidden]{display:none!important}
+#ql-chat .sr,#ql-chat .icons{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ql-chat svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#ql-chat header{position:sticky;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:env(safe-area-inset-top) clamp(14px,3vw,42px) 0;height:var(--header);background:rgba(255,255,255,.96);backdrop-filter:blur(16px);z-index:3}
+#ql-chat #brand{font-weight:700;font-size:21px;letter-spacing:-.05em;gap:6px;padding:5px 11px;min-height:44px;margin-left:-10px;border-radius:14px}
+#ql-chat #brand svg{width:17px;color:var(--sub);stroke-width:2.4}
+#ql-chat .tools{display:flex;gap:12px;align-items:center}
+#ql-chat #lessons{font-size:14px;border:1px solid var(--edge);padding:0 16px;min-height:40px}
+#ql-chat #lessons svg{width:17px}
+#ql-chat #restart,#ql-chat .close{width:42px;height:42px}
+#ql-chat main{margin:auto;max-width:790px;min-height:calc(100vh - var(--header));min-height:calc(100dvh - var(--header));padding:26px 32px max(64px,12svh)}
+#ql-chat main.welcome{display:flex;align-items:center;justify-content:center;text-align:center;max-width:850px;padding:24px 22px max(82px,18svh)}
+#ql-chat #thread{width:100%}
+#ql-chat .agent{display:flex;gap:14px;align-items:flex-start}
+#ql-chat .avatar{background:url(https://gilmiyaroff.github.io/qazline-quiz/gpt-chat/assets/orb.svg?v=3) center/contain no-repeat;flex:none;width:32px;height:32px}
+#ql-chat .welcome .agent{flex-direction:column;align-items:center;gap:0}
+#ql-chat .welcome .avatar{width:clamp(100px,15svh,140px);height:auto;aspect-ratio:1;margin-bottom:29px;animation:ql-float 6s ease-in-out infinite}
+#ql-chat .words{font-size:18px;line-height:1.53;max-width:610px;padding-top:2px}
+#ql-chat .words p+p,#ql-chat .words h1+p{margin-top:5px}
+#ql-chat .words h1{font-size:inherit;font-weight:700;letter-spacing:-.028em;line-height:1.45}
+#ql-chat .welcome .words{max-width:100%;font-size:clamp(21px,2.25vw,29px);line-height:1.32;letter-spacing:-.043em;text-wrap:balance;animation:ql-arrive .36s .14s both}
+#ql-chat .welcome h1{font-size:clamp(30px,3.1vw,40px);letter-spacing:-.05em;line-height:1.15}
+#ql-chat .welcome .words p{margin-top:13px}
+#ql-chat .choices{margin:18px 0 0 46px;display:flex;flex-wrap:wrap;gap:10px;max-width:635px}
+#ql-chat .welcome .choices{justify-content:center;max-width:100%;margin:32px auto 0;gap:14px;animation:ql-arrive .32s .4s both}
+#ql-chat .answer{background:#fff;border:1px solid var(--edge);box-shadow:0 2px 5px #11244408;min-height:46px;font-size:16px;padding:11px 19px;line-height:1.35;text-align:left;letter-spacing:-.023em}
+#ql-chat .welcome .answer{min-height:58px;padding:12px 27px;font-size:18px;gap:12px;border-color:#d7dce5;box-shadow:0 2px 5px #19295809,0 6px 18px #19295804}
+#ql-chat .answer svg{color:var(--blue);width:23px;height:23px}
+#ql-chat .hint{color:var(--sub);font-size:14px;line-height:1.5;margin:22px auto 0;text-wrap:balance;animation:ql-arrive .36s .5s both}
+#ql-chat .turn+.turn{margin-top:30px}
+#ql-chat .sent{display:flex;justify-content:flex-end;margin:24px 0 0 30px}#ql-chat .sent.latest{animation:ql-arrive .21s both}#ql-chat span.reply{cursor:default}
+#ql-chat .reply{position:relative;max-width:90%;border-radius:24px;background:var(--pale);padding:12px 20px;font-size:17px;line-height:1.45;text-align:left;cursor:pointer}
+#ql-chat .reply svg{position:absolute;right:calc(100% + 10px);width:16px;height:16px;color:#7f8793;opacity:0;transition:opacity .16s}
+#ql-chat .reply:is(:hover,:focus-visible) svg,#ql-chat .sent.latest svg{opacity:1}
+#ql-chat .reply:disabled{cursor:default}
+#ql-chat .incoming{animation:ql-arrive .24s ease-out both}
+#ql-chat .typing{display:flex;gap:4px;align-items:center;height:32px}
+#ql-chat .typing i{width:7px;height:7px;background:#68758e;border-radius:50%;animation:ql-pulse .75s infinite alternate}
+#ql-chat .typing i+i{animation-delay:.13s}
+#ql-chat .typing i+i+i{animation-delay:.26s}
+#ql-chat form,#ql-chat .done{margin:18px 0 0 46px;max-width:560px}
+#ql-chat form{border-radius:24px;padding:22px;border:1px solid var(--edge);box-shadow:0 5px 28px #17366709}
+#ql-chat .fields{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+#ql-chat label{font-size:14px;display:block;min-width:0}
+#ql-chat input{display:block;border:1px solid var(--edge);border-radius:13px;padding:13px 14px;line-height:1.4;width:100%;font-size:16px;background:white;margin-top:6px;outline:none}
+#ql-chat input:focus{border-color:#ac4208;box-shadow:0 0 0 3px #fff0e4}
+#ql-chat input[aria-invalid=true]{border-color:#bd3939}
+#ql-chat small{display:block;line-height:1.45;color:var(--sub);font-size:12px;margin-top:12px}
+#ql-chat small:empty{display:none}
+#ql-chat label small{color:#ae2929;margin-top:5px}
+#ql-chat .primary{width:100%;min-height:50px;background:var(--ink);color:white;padding:12px 16px;line-height:1.35;margin-top:19px;letter-spacing:-.02em}
+#ql-chat .primary svg{width:18px;stroke-width:2.3}
+#ql-chat .done .answer{margin-top:16px}
+#ql-chat details{color:var(--sub);font-size:15px}
+#ql-chat summary{cursor:pointer}
+#ql-chat details p{white-space:pre-wrap;margin-top:10px}
+#ql-chat dialog{width:min(92vw,460px);padding:32px;color:var(--ink);border:none;border-radius:26px;max-height:90dvh;box-shadow:0 20px 80px #1b244624}
+#ql-chat dialog[open]{animation:ql-arrive .2s both}
+#ql-chat dialog::backdrop{background:#12172755;backdrop-filter:blur(3px)}
+#ql-chat .close{position:absolute;top:16px;right:14px}
+#ql-chat h2,#ql-chat h3{letter-spacing:-.04em;line-height:1.25}
+#ql-chat h2{font-size:25px;padding-right:22px}
+#ql-chat h3{font-size:17px;margin-top:22px}
+#ql-chat dialog p{font-size:16px;line-height:1.55;margin:10px 0;color:#474e5a}
+#ql-chat dialog a{display:inline-block;color:var(--blue);text-decoration:none;margin-top:6px}
+#ql-chat .dialog-actions{display:flex;justify-content:flex-end;gap:25px;align-items:center;margin-top:25px}
+#ql-chat .dialog-actions button{width:auto;margin:0;min-height:44px}
+@keyframes ql-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes ql-pulse{from{opacity:.3;transform:translateY(1px)}to{opacity:1;transform:translateY(-3px)}}
+@keyframes ql-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-7deg)}}
+@media(hover:hover){
+  #ql-chat .answer:hover{background:#fff6ee;border-color:#ffd2ae;box-shadow:0 3px 12px #2563eb0e}
+  #ql-chat header button:hover,#ql-chat .close:hover,#ql-chat .reply:enabled:hover{background:#edeff3}
+  #ql-chat .primary:hover{background:#1c2040}
+}
+@media(max-width:620px){
+  #ql-chat{--header:calc(62px + env(safe-area-inset-top))}
+  #ql-chat header{padding-inline:19px 14px}
+  #ql-chat #brand{font-size:19px}
+  #ql-chat #lessons{padding:0 12px;font-size:13px;gap:7px;min-height:37px}
+  #ql-chat #lessons svg{width:16px}
+  #ql-chat .tools{gap:3px}
+  #ql-chat main{padding:20px 18px max(34px,8svh)}
+  #ql-chat main.welcome{padding:18px 16px max(58px,15svh)}
+  #ql-chat .welcome .avatar{width:clamp(88px,13.5svh,116px);margin-bottom:24px}
+  #ql-chat .welcome .words{font-size:clamp(21px,5.65vw,25px);max-width:360px}
+  #ql-chat .welcome .words p{margin-top:12px}
+  #ql-chat .welcome h1{font-size:clamp(29px,8vw,34px)}
+  #ql-chat .welcome .choices{gap:10px;margin-top:27px}
+  #ql-chat .welcome .answer{min-height:54px;font-size:16px;padding:12px 19px;gap:8px}
+  #ql-chat .welcome .answer svg{width:21px;height:21px}
+  #ql-chat .hint{font-size:14px;max-width:310px;margin-top:19px;line-height:1.45}
+  #ql-chat .agent{gap:10px}
+  #ql-chat .avatar{width:26px;height:26px;margin-top:1px}
+  #ql-chat .words{font-size:17px;padding:0;line-height:1.48}
+  #ql-chat .choices{gap:8px;margin:15px 0 0 36px}
+  #ql-chat .answer{font-size:15px;padding:11px 16px;min-height:45px}
+  #ql-chat .sent{margin-top:17px}
+  #ql-chat .reply{font-size:16px;padding:11px 17px}
+  #ql-chat .reply svg{opacity:.8;width:14px;height:14px}
+  #ql-chat .turn+.turn{margin-top:23px}
+  #ql-chat .fields{grid-template-columns:1fr}
+  #ql-chat form,#ql-chat .done{margin:16px 0 0}
+  #ql-chat form{padding:17px}
+  #ql-chat dialog{padding:26px 21px}
+  #ql-chat h2{font-size:22px}
+}
+@media(max-width:365px){
+  #ql-chat .welcome .answer{font-size:15px;padding:10px 13px;gap:7px;min-height:50px}
+  #ql-chat .welcome .answer svg{width:18px}
+  #ql-chat .welcome .choices{gap:7px}
+  #ql-chat .choices{margin-left:0}
+  #ql-chat .tools:has(#restart:not([hidden])) #lessons svg{display:none}
+  #ql-chat #lessons{font-size:12px;padding:0 9px}
+  #ql-chat #restart{width:34px}
+  #ql-chat .primary{font-size:15px;padding-inline:10px}
+}
+@media(max-height:540px){#ql-chat .welcome .avatar{width:65px;margin-bottom:12px}#ql-chat main.welcome{padding-block:12px 32px}#ql-chat .welcome .choices{margin-top:16px}#ql-chat .hint{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){#ql-chat *,#ql-chat *::before,#ql-chat *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#ql-chat{min-width:0;background:#fff} #ql-chat [data-ql-parking]{display:none!important}
+#ql-chat .ql-form-mounted,#ql-chat .ql-form-mounted .t-container,#ql-chat .ql-form-mounted .t-col{width:100%;max-width:100%;margin:0;padding:0}
+#ql-chat .ql-form-mounted .t-form__inputsbox{padding:0} #ql-chat .ql-form-mounted input[type="hidden"]{display:none!important}
+#ql-chat .ql-consent,#ql-chat .ql-unavailable{font-size:13px;line-height:1.5;margin:12px 0;color:#565c74}
+#ql-chat .ql-consent a,#ql-chat .ql-unavailable a{color:#a23d05;text-decoration:underline}
+#ql-chat .ql-native-slot{margin:18px 0 0 46px;max-width:560px} @media(max-width:620px){#ql-chat .ql-native-slot{margin-left:0}}
+#ql-chat .ql-form-mounted form{box-sizing:border-box;max-width:100%;margin:12px 0 0;padding:0;border:0;box-shadow:none}
+</style>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.1"/><path d="M4.8 20.5v-1.1c0-3.2 3.2-5.1 7.2-5.1s7.2 1.9 7.2 5.1v1.1"/></symbol>
+  <symbol id="child" viewBox="0 0 24 24"><path d="M3.5 10a8.7 8.7 0 0 1 17 0c2.8-.1 2.8 4.2-.2 4.3a8.7 8.7 0 0 1-16.6 0c-3 .1-3-4.4-.2-4.3ZM12 3.2c-1.8 1.7-.9 4 1.3 3.7M8.7 11v.6m6.6-.6v.6m-5.6 3.1q2.3 2.2 4.6 0"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2.2 4.6v14Q8 17 12 20q4-3 9.8-1.4v-14Q16 3 12 6v14"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20.4 7.6a2.85 2.85 0 0 0-4-4L4 16ZM14.5 5.5l4 4"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M20.6 6.3 12 15l-4 1 1-4 8.7-8.7a2.1 2.1 0 0 1 2.9 3Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header>
+  <button id="brand" aria-haspopup="dialog" aria-label="О школе Qazline">Qazline<svg><use href="#down"/></svg></button>
+  <div class="tools">
+    <button id="lessons" aria-haspopup="dialog"><svg><use href="#book"/></svg>Как проходят уроки</button>
+    <button id="restart" hidden aria-label="Новый чат" title="Новый чат" aria-haspopup="dialog"><svg><use href="#new"/></svg></button>
+  </div>
+</header>
+<main class="welcome" id="chat" aria-label="Чат с помощником Qazline">
+  <div id="thread">
+    <div class="turn" id="greeting">
+      <div class="agent">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="words">
+          <h1 lang="kk">Сәлеметсіз бе!</h1>
+          <p>Для кого вы ищете уроки казахского?</p>
+        </div>
+      </div>
+      <div class="choices" id="first" role="group" aria-label="Для кого вы ищете уроки казахского?">
+        <button class="answer" data-pick="0"><svg><use href="#person"/></svg>Для себя</button>
+        <button class="answer" data-pick="1"><svg><use href="#child"/></svg>Для ребёнка</button>
+      </div>
+      <p class="hint">Подберём курс и&nbsp;пришлём расписание и&nbsp;цены в&nbsp;WhatsApp.</p>
+    </div>
+  </div>
+</main>
+<div id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="about" aria-labelledby="about-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="about-title">Онлайн-школа Qazline</h2>
+  <p>Помогаем взрослым и детям заговорить по-казахски. У нас можно начать с нуля или подобрать группу по уровню.</p>
+  <h3>Как работает чат?</h3>
+  <p>Выбирайте ответы кнопками. Чтобы изменить выбор, нажмите на свой ответ в переписке. В конце можно запросить расписание и цены в WhatsApp.</p>
+  <a href="https://www.qazline.kz/" target="_blank" rel="noopener noreferrer">Перейти на сайт школы</a>
+  <button class="primary close-action">Вернуться в чат</button>
+</dialog>
+<dialog id="info" aria-labelledby="lesson-title">
+  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="lesson-title">Как проходят уроки</h2>
+  <p>Встречаемся с преподавателем по видеосвязи. Можно учиться один на один или в группе своего уровня.</p>
+  <h3>Для взрослых</h3>
+  <p>Разыгрываем ситуации из жизни. Например, вы пришли в кафе и хотите узнать цену. Спросите «Мынау қанша тұрады?» — «Сколько это стоит?»</p>
+  <h3>Для детей</h3>
+  <p>Знакомимся с языком через игру. Например, учитель просит найти предмет в комнате, а ребёнок показывает его и называет по-казахски.</p>
+  <button class="primary close-action">Вернуться в чат</button>
+</dialog>
+<dialog id="reset" aria-labelledby="reset-title">
+  <h2 id="reset-title">Начать новый чат?</h2>
+  <p>Текущие ответы и введённые контакты исчезнут.</p>
+  <div class="dialog-actions"><button class="close-action">Отмена</button><button class="primary" id="confirm">Начать заново</button></div>
+</dialog>
+
+<div data-ql-parking hidden></div>
+<script>
+(() => {
+  'use strict';
+  const root=document.currentScript.parentElement;
+  const parking=root.querySelector('[data-ql-parking]');
+  const selector=root.dataset.tildaRec;
+  let policy;
+  try {
+    const url=new URL(root.dataset.privacyUrl);
+    if(url.protocol==='https:' && url.hostname!=='example.invalid') policy=url.href;
+  } catch {}
+  let record,form,field,active=null;
+  const noForm='<p class="ql-unavailable" role="status">Сейчас оставить заявку здесь не получится. <a href="https://www.qazline.kz/">Перейти на сайт Qazline</a></p>';
+  const getRecord=()=>/^#rec[0-9]+$/.test(selector || '') ? document.querySelector(selector) : null;
+  const recordStyle=document.createElement('style');
+  if(/^#rec[0-9]+$/.test(selector || '')) {
+    recordStyle.textContent=selector+':not(.ql-form-mounted){display:none!important}';
+    root.append(recordStyle);
+  }
+  function setup() {
+    if(form) return true;
+    record=getRecord();
+    if(!record || root.contains(record) || record.contains(root)) return false;
+    const forms=record.querySelectorAll('form.js-form-proccess');
+    if(forms.length!==1) return false;
+    const candidate=forms[0];
+    const hidden=candidate.querySelector('input[type="hidden"][name="comment"]');
+    if(!hidden || !policy) return false;
+    form=candidate; field=hidden;
+    const consent=document.createElement('p');
+    consent.className='ql-consent';
+    consent.append('Нажимая кнопку, вы соглашаетесь с ');
+    const link=document.createElement('a'); link.href=policy;link.target='_blank';link.rel='noopener noreferrer';link.textContent='политикой обработки персональных данных';
+    consent.append(link,' для связи с вами.');
+    form.append(consent);
+    const sync=()=>{if(active?.target.contains(record)) field.value=active.note};
+    form.addEventListener('click',sync,true);
+    form.addEventListener('submit',e=>{
+      if(!active?.target.contains(record) || active.completed) {e.preventDefault();e.stopImmediatePropagation();return}
+      sync();
+    },true);
+    form.addEventListener('tildaform:aftersuccess',()=>{
+      if(!active || active.completed) return;
+      active.completed=true;
+      const onSuccess=active.onSuccess;
+      // Let Tilda finish its native post-submit handling before changing the DOM.
+      setTimeout(()=>onSuccess(),0);
+    });
+    parking.append(record);
+    return true;
+  }
+  function unmount() {
+    active=null;
+    if(!form) return;
+    form.reset();
+    field.value='';
+    record.classList.remove('ql-form-mounted');
+    parking.append(record);
+  }
+  function mount(target,note,onSuccess) {
+    unmount();
+    if(!setup()) { target.innerHTML=noForm; return false }
+    active={target,note,onSuccess,completed:false};
+    field.value=note;
+    record.classList.add('ql-form-mounted');
+    target.append(record);
+    return true;
+  }
+  root.qlTilda={mount,unmount};
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const wrapper = document.getElementById('ql-chat');
+  const bridge = wrapper?.qlTilda;
+  const $ = s => (wrapper || document).querySelector(s);
+  const root = $('#chat'), thread = $('#thread'), initial = $('#greeting').cloneNode(true);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+  const params = new URLSearchParams(location.search);
+  const tags = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','oppref']
+    .filter(k => params.get(k)).map(k => k+': '+params.get(k).replace(/[\r\n]/g,' ').slice(0,300));
+  const question = (field,text,options) => ({field,text,options});
+  const first = question('Ученик','Для кого вы ищете уроки казахского?',['Для себя','Для ребёнка']);
+  const time = ['Утром','Днём','Вечером','Время гибкое'];
+  const formats = ['В группе','Индивидуально','Хочу сравнить оба варианта'];
+  const adult = [
+    question('Цель','В каких ситуациях вам пригодится казахский?',['В повседневной жизни','На работе','В общении с близкими','Хочу свободно говорить везде']),
+    question('Уровень','Как у вас сейчас с казахским?',['Начинаю с нуля','Понимаю, но отвечаю по-русски','Говорю простыми фразами','Уже поддерживаю разговор']),
+    question('Практика','Что вам хотелось бы отработать в первую очередь?',['Понимать речь на слух','Быстрее подбирать слова','Говорить без стеснения','Улучшить произношение']),
+    question('Формат','Как вам удобнее заниматься онлайн с преподавателем?',formats),
+    question('Время','Когда вам удобнее заниматься?',time)
+  ];
+  const child = [
+    question('Возраст','Сколько лет ребёнку?',['До 6 лет','6–9 лет','10–13 лет','14 лет и старше']),
+    question('Цель','Для чего ребёнку казахский?',['Общаться с родными','Лучше понимать уроки в школе','Подготовиться к казахской школе','Разговаривать с друзьями']),
+    question('Уровень','Как у ребёнка сейчас с казахским?',['Пока не знает язык','Знает отдельные слова','Понимает, но отвечает по-русски','Может поддержать разговор']),
+    question('Формат','Как ребёнку будет комфортнее заниматься онлайн?',formats),
+    question('Время','Когда ребёнку удобно заниматься?',time)
+  ];
+  const context = [
+    ['На уроках можно разыграть знакомую ситуацию. Например, как объяснить водителю, где остановиться.',
+     'Тогда можно потренироваться отвечать коллегам и договариваться о встречах.',
+     'Можно начать с бесед за ужином. Например, научиться рассказывать, как прошёл день.',
+     'Будем опираться на знакомые ситуации, от заказа кофе до разговора с коллегами.'],
+    ['Можно начать с коротких разговоров дома. Например, вместе позвать бабушку на чай.',
+     'На занятиях можно потренироваться понимать задания и отвечать учителю.',
+     'Можно разыграть первый день в школе. Ребёнок познакомится с одноклассниками и научится задавать вопросы учителю.',
+     'Можно разыграть знакомство на площадке и научиться приглашать друзей в игру.']
+  ];
+  let answers = [], busy = false, finished = false, timer;
+  function steps() { return [first,...(answers[0]===1 ? child : adult)]; }
+  function product() { return answers.length ? (answers[0] ? 'child' : 'adult') : 'unknown'; }
+  function track(event,extra={}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event,landing_variant:'gpt-chat',product:product(),demo:!bridge,...extra});
+  }
+  function preface(index) {
+    if (index===1 && answers[0]===0) return 'Давайте подберём курс под вашу цель.';
+    if (index===(answers[0]===1 ? 3 : 2)) return context[answers[0]][answers[index-1]];
+    if (index===5) return ['В группе можно практиковаться с учениками своего уровня.','На индивидуальных занятиях можно двигаться в своём темпе.','Тогда предложим расписание и цены для обоих форматов.'][answers[4]];
+    return '';
+  }
+  function comment() {
+    return ['GPT Ads · Подбор в чате',...steps().map((q,i)=>q.field+': '+q.options[answers[i]]),...tags].join('\n');
+  }
+  function element(tag,cls,text) {
+    const el=document.createElement(tag);
+    if(cls) el.className=cls;
+    if(text) el.textContent=text;
+    return el;
+  }
+  function message(parts) {
+    const agent=element('div','agent');
+    const avatar=element('div','avatar');
+    avatar.setAttribute('aria-hidden','true');
+    const words=element('div','words');
+    for(const text of parts.filter(Boolean)) words.append(element('p','',text));
+    agent.append(avatar,words);
+    return agent;
+  }
+  function buildTurn(i) {
+    if(i===0) return initial.cloneNode(true);
+    const turn=element('div','turn');
+    const q=steps()[i];
+    turn.append(message([preface(i),q.text]));
+    return turn;
+  }
+  function addOptions(turn,i) {
+    if(i===0) return;
+    const q=steps()[i], group=element('div','choices');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',q.text);
+    q.options.forEach((name,n)=>{
+      const btn=element('button','answer',name);
+      btn.dataset.pick=n;
+      group.append(btn);
+    });
+    turn.append(group);
+  }
+  function addReply(turn,i) {
+    turn.querySelector('.choices')?.remove();
+    turn.querySelector('.hint')?.remove();
+    const row=element('div','sent');
+    const label=steps()[i].options[answers[i]];
+    const reply=element('button','reply',label);
+    reply.dataset.edit=i;
+    reply.title='Изменить ответ';
+    reply.setAttribute('aria-label','Изменить ответ «'+label+'»');
+    reply.insertAdjacentHTML('beforeend',icon('pencil'));
+    row.append(reply);
+    turn.append(row);
+  }
+  function reveal(turn,focus) {
+    const agent=turn.querySelector('.words');
+    agent.tabIndex=-1;
+    if(focus) { $('#announce').textContent=''; agent.focus({preventScroll:true}); }
+    else $('#announce').textContent=agent.innerText;
+    requestAnimationFrame(()=>{
+      if(!turn.isConnected) return;
+      const h=window.visualViewport?.height || window.innerHeight;
+      const top=$('header').offsetHeight + 14;
+      const r=turn.getBoundingClientRect();
+      if(r.top<top){window.scrollBy({top:r.top-top,behavior:"instant"});return;} if(r.bottom>h-38){
+        window.scrollBy({top:Math.min(r.top-top,r.bottom-h+60),behavior:reduce.matches?'instant':'smooth'});
+      }
+    });
+  }
+  function pick(n,keyboard) {
+    const i=answers.length;
+    if(busy || finished || !steps()[i]?.options[n]) return;
+    busy=true;
+    answers.push(n);
+    track(i===0?'quiz_start':'quiz_step_'+i,{step:i});
+    root.classList.remove('welcome');
+    $('#restart').hidden=false;
+    thread.querySelector('.latest')?.classList.remove('latest');
+    addReply(thread.lastElementChild,i);
+    thread.lastElementChild.lastElementChild.classList.add('latest');
+    const waiting=element('div','turn');
+    waiting.innerHTML='<div class="agent" aria-hidden="true"><div class="avatar"></div><div class="typing"><i></i><i></i><i></i></div></div>';
+    thread.append(waiting);
+    timer=setTimeout(()=>{
+      const j=answers.length;
+      const turn=j===steps().length ? contacts() : buildTurn(j);
+      if(j<steps().length) addOptions(turn,j);
+      turn.classList.add('incoming');
+      waiting.replaceWith(turn);
+      busy=false;
+      reveal(turn,keyboard);
+    },reduce.matches ? 0 : 410);
+  }
+  function rewind(i,keyboard) {
+    bridge?.unmount();
+    clearTimeout(timer);
+    $('#announce').textContent='';
+    busy=false;
+    finished=false;
+    answers=answers.slice(0,i);
+    $('#restart').hidden=!i;
+    root.classList.toggle('welcome',i===0);
+    thread.replaceChildren();
+    for(let n=0;n<i;n++) {
+      const old=buildTurn(n);
+      addReply(old,n);
+      thread.append(old);
+    }
+    const turn=buildTurn(i);
+    addOptions(turn,i);
+    thread.append(turn);
+    if(i===0) {
+      window.scrollTo({top:0,behavior:'instant'});
+      if(keyboard) turn.querySelector('button').focus({preventScroll:true});
+    } else reveal(turn,keyboard);
+  }
+  function contacts() {
+    track('quiz_complete');
+    const turn=element('div','turn');
+    const who=answers[0]===1?'для ребёнка':'для вас';
+    const slot=['утренние занятия','дневные занятия','вечерние занятия','занятия в разное время'][answers[5]];
+    const method=['в группе','с преподавателем один на один','в группе и индивидуально'][answers[4]];
+    turn.append(message(['Подберём '+who+' '+slot+' '+method+'.','Куда прислать расписание и цены в WhatsApp?']));
+    if (bridge) {
+      const target = element('div','ql-native-slot');
+      turn.append(target);
+      // Mount only once the asynchronously created turn is part of the thread.
+      queueMicrotask(() => {
+        if (turn.isConnected) bridge.mount(target, comment(), () => complete(turn));
+      });
+      return turn;
+    }
+    turn.append($('#contacts').content.cloneNode(true));
+    if(answers[0]===1) turn.querySelector('#nameLabel').textContent='Имя родителя';
+    const form=turn.querySelector('form');
+    const person=form.elements.person, phone=form.elements.phone;
+    const error=(el,text)=>{
+      el.setAttribute('aria-invalid',String(Boolean(text)));
+      el.nextElementSibling.textContent=text;
+    };
+    [person,phone].forEach(el=>el.addEventListener('input',()=>error(el,'')));
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(finished||!form.isConnected) return;
+      const value=phone.value.trim();
+      const validName=/\p{L}/u.test(person.value);
+      const validPhone=/^\+?[\d\s()-]+$/.test(value)&&/^(?:[78])?\d{10}$/.test(value.replace(/\D/g,''));
+      error(person,validName?'':'Укажите имя.');
+      error(phone,validPhone?'':'Проверьте номер, например +7 (700) 123-45-67.');
+      if(!validName||!validPhone) return (validName?phone:person).focus();
+      form.reset();
+      form.replaceWith(message(['Сейчас не получилось отправить заявку. Свяжитесь с нами через сайт Qazline.']));
+      const link=element('a','answer','Перейти на сайт Qazline');
+      link.href='https://www.qazline.kz/';
+      turn.append(link);
+      reveal(turn,true);
+    });
+    return turn;
+  }
+  function complete(turn) {
+    finished=true;
+    bridge.unmount();
+    turn.querySelector('.ql-native-slot')?.remove();
+    thread.querySelectorAll('.reply').forEach(btn=>{
+      btn.replaceWith(element('span','reply',btn.firstChild.textContent));
+    });
+    const last=element('div','turn incoming');
+    last.append(message(['Рақмет! Заявка принята.','Напишем вам в WhatsApp и пришлём расписание и цены.']));
+    const done=element('div','done'), again=element('button','answer','Начать заново');
+    again.addEventListener('click',()=>rewind(0,true));
+    done.append(again);
+    last.append(done);
+    thread.append(last);
+    track('lead_created',{path:'chat'});
+    reveal(last,true);
+  }
+  thread.addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(!btn||!thread.contains(btn)) return;
+    if(btn.hasAttribute('data-pick')) pick(Number(btn.dataset.pick),e.detail===0);
+    if(btn.hasAttribute('data-edit')&&!finished) {
+      track('quiz_edit',{step:Number(btn.dataset.edit)});
+      rewind(Number(btn.dataset.edit),e.detail===0);
+    }
+  });
+  $('#lessons').onclick=()=>$('#info').showModal();
+  $('#brand').onclick=()=>$('#about').showModal();
+  $('#restart').onclick=()=>finished?rewind(0,true):$('#reset').showModal();
+  $('#confirm').onclick=()=>{
+    $('#reset').close();
+    track('quiz_restart');
+    rewind(0,true);
+  };
+  (wrapper || document).querySelectorAll('.close,.close-action').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  track('landing_view');
+})();
+</script>
+</div>

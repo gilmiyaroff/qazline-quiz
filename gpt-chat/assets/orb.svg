@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
 <defs>
   <linearGradient id="base" x1=".25" y1="0" x2=".6" y2="1">
-    <stop stop-color="#c6ecff"/><stop offset=".42" stop-color="#84ceff"/><stop offset=".78" stop-color="#3486ff"/><stop offset="1" stop-color="#0e57db"/>
+    <stop stop-color="#fff3e8"/><stop offset=".42" stop-color="#ffd2ae"/><stop offset=".78" stop-color="#6671a1"/><stop offset="1" stop-color="#2c3360"/>
   </linearGradient>
   <radialGradient id="rim" cx=".5" cy=".45" r=".56">
-    <stop offset=".7" stop-color="#ecfcff" stop-opacity="0"/><stop offset="1" stop-color="#d7f7ff" stop-opacity=".34"/>
+    <stop offset=".7" stop-color="#fff6ee" stop-opacity="0"/><stop offset="1" stop-color="#ffe4cc" stop-opacity=".34"/>
   </radialGradient>
   <clipPath id="disk"><circle cx="80" cy="80" r="79"/></clipPath>
   <filter id="soft" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
@@ -17,14 +17,14 @@
 <g clip-path="url(#disk)">
   <circle cx="80" cy="80" r="79" fill="url(#base)"/>
   <g filter="url(#soft)">
-    <path fill="#f4fcff" d="M-12 16Q24 9 58 54T164 36V5H22Z"/>
-    <path fill="#155af6" d="M-20 138C65 135 93 55 183 71L180 171H1Z"/>
-    <path fill="#42d3ff" d="M-10 109Q44 146 78 120T162 132Q60 173-10 143Z"/>
+    <path fill="#fffaf4" d="M-12 16Q24 9 58 54T164 36V5H22Z"/>
+    <path fill="#2c3360" d="M-20 138C65 135 93 55 183 71L180 171H1Z"/>
+    <path fill="#ef630e" d="M-10 109Q44 146 78 120T162 132Q60 173-10 143Z"/>
   </g>
   <g filter="url(#clouds)">
-    <path fill="#f7fdff" opacity=".86" d="M-16 35C40 30 41 87 93 61Q130 43 169 52C117 50 103 103 59 87S19 54-16 67Z"/>
-    <path fill="#dffbff" opacity=".68" d="M-7 63Q12 59 34 88T103 89C43 137 28 76-7 82Z"/>
-    <path fill="#b4faff" opacity=".54" d="M10 102Q60 143 99 111T183 77Q147 85 112 116T10 102Z"/>
+    <path fill="#fff7ed" opacity=".86" d="M-16 35C40 30 41 87 93 61Q130 43 169 52C117 50 103 103 59 87S19 54-16 67Z"/>
+    <path fill="#ffe4cc" opacity=".68" d="M-7 63Q12 59 34 88T103 89C43 137 28 76-7 82Z"/>
+    <path fill="#ffc596" opacity=".54" d="M10 102Q60 143 99 111T183 77Q147 85 112 116T10 102Z"/>
   </g>
   <circle cx="80" cy="80" r="79" fill="url(#rim)"/>
 </g>
