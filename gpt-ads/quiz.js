@@ -2,6 +2,7 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const quiz = $('#quiz'), info = $('#info'), stage = $('#stage');
+  const bridge = document.getElementById('ql-ads')?.qlTilda;
   const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
   const back = '<button class="back" type="button" data-back>'+arrow+'Назад</button>';
   const params = new URLSearchParams(location.search);
@@ -45,9 +46,10 @@
   let type, step, answers, direct = false;
   function track(event, data = {}) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event, demo:true, landing_variant:'gpt-ads', product:type || 'unknown', ...data});
+    window.dataLayer.push({event, demo:!bridge, landing_variant:'gpt-ads', product:type || 'unknown', ...data});
   }
   function show(markup) {
+    bridge?.unmount();
     stage.innerHTML = markup;
     if (!quiz.open) quiz.showModal();
     quiz.scrollTop = 0;
@@ -79,16 +81,25 @@
   function contacts(head) {
     const caption = direct ? 'Оставьте контакт' : ['Занятия в группе','Индивидуальные занятия','Группа или индивидуально'][answers[3]];
     const demo = direct ? '' : examples[type][answers[type==='adult'?0:1]];
-    show(head+'<h2 id="qtitle" tabindex="-1">'+caption+'</h2>'+
+    const intro = head+'<h2 id="qtitle" tabindex="-1">'+caption+'</h2>'+
       (demo ? '<p class="result">'+demo+'</p>' : '')+
-      '<p>Пришлём в WhatsApp расписание и стоимость '+(!direct && answers[3]===2?'обоих форматов.':'занятий.')+'</p>'+
+      '<p>Пришлём в WhatsApp расписание и стоимость '+(!direct && answers[3]===2?'обоих форматов.':'занятий.')+'</p>';
+    const returnButton = direct ? '<button class="back" type="button" data-finish>'+arrow+'Назад</button>' : back;
+    if (bridge) {
+      show(intro+'<div data-ql-slot></div>'+returnButton);
+      bridge.mount(stage.querySelector('[data-ql-slot]'), comment(), () => {
+        track('lead_created',{path:direct?'direct':'quiz'});
+        show('<h2 id="qtitle" tabindex="-1">Спасибо! Заявка принята</h2><p>Напишем вам в WhatsApp и пришлём расписание и цены.</p><button class="cta" data-finish>Готово</button>');
+      });
+      return;
+    }
+    show(intro+
       '<form autocomplete="off"><label for="name">'+(type==='child'?'Имя родителя':'Ваше имя')+'</label>'+
       '<input id="name" name="person" required maxlength="70" placeholder="Имя">'+
       '<label for="phone">Номер WhatsApp</label>'+
       '<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required>'+
       '<button class="cta" type="submit">Получить расписание и цены'+arrow+'</button>'+
-      '<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small>'+
-      '<small class="demo">Демо. Используйте вымышленные данные. Заявка не отправляется.</small></form>'+(direct ? '<button class="back" type="button" data-finish>'+arrow+'Назад</button>' : back));
+      '<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small></form>'+returnButton);
     const person = $('#name'), phone = $('#phone');
     for (const input of [person,phone]) input.oninput = () => input.setCustomValidity('');
     stage.querySelector('form').onsubmit = e => {
@@ -102,13 +113,8 @@
         phone.setCustomValidity('Укажите номер с кодом +7, например +7 (700) 123-45-67.');
         return phone.reportValidity();
       }
-      // The demo intentionally never transmits or persists contact details.
-      const note = comment();
-      track(direct ? 'direct_demo_submit' : 'quiz_demo_submit');
-      show('<h2 id="qtitle" tabindex="-1">'+(direct ? 'Демо-заявка проверена' : 'Подбор завершён')+'</h2><p>Это демонстрация. Контакты не сохранены, сообщение в WhatsApp не придёт.</p>'+
-        '<details><summary>'+(direct ? 'Примечание для менеджера' : 'Ответы для менеджера')+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p></details>'+
-        '<button class="cta" data-finish>Готово</button>');
-      stage.querySelector('details p').textContent = note;
+      // The GitHub preview never sends or stores the form.
+      show('<h2 id="qtitle" tabindex="-1">Не удалось отправить заявку</h2><p class="ql-unavailable" role="status">Заявку не удалось отправить. <a href="https://www.qazline.kz/">Свяжитесь с нами через сайт Qazline</a>.</p><button class="cta" data-finish>Готово</button>');
     };
   }
   function selectProduct() {
@@ -152,7 +158,7 @@
       render();
     }
   });
-  quiz.addEventListener('close',()=>stage.replaceChildren());
+  quiz.addEventListener('close',()=>{bridge?.unmount();stage.replaceChildren()});
   track('landing_view');
   const preset = params.get('type');
   if (preset==='adult' || preset==='child') start(preset);
