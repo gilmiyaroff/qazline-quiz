@@ -219,9 +219,11 @@
     const last=element('div','turn incoming');
     const note=message(['Рақмет!',confirmed?'Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.':'']);
     note.querySelector('p').lang='kk';
-    const photo=element('img','thanks-photo');
-    photo.src='../media/qazline-13.webp';photo.width=760;photo.height=1140;photo.alt='';
-    last.append(note,photo);
+    const sticker=element('img','chat-sticker chat-sticker--thanks');
+    sticker.src='../media/qazline-sticker-13.webp';sticker.width=490;sticker.height=520;sticker.alt='';
+    const stickerMessage=element('div','sticker-message');
+    stickerMessage.append(sticker);
+    last.append(note,stickerMessage);
     const done=element('div','done'), again=element('button','answer','Начать заново');
     again.addEventListener('click',()=>rewind(0,true));
     done.append(again);

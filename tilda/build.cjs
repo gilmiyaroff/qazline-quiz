@@ -16,7 +16,7 @@ for (const [folder,cssName,jsName,id] of [
   const scoped=postcss.parse(read(folder+'/'+cssName).replaceAll('assets/',assets));
   scoped.walkDecls(decl=>{
     if (decl.prop==='font-family' || decl.prop==='font') decl.value=decl.value.replace(/\bInter\b/g,'QLInter');
-    if (decl.prop==='animation' || decl.prop==='animation-name') decl.value=decl.value.replace(/\b(appear|arrive|pulse|float)\b/g,'ql-$1');
+    if (decl.prop==='animation' || decl.prop==='animation-name') decl.value=decl.value.replace(/\b(appear|arrive|pulse|float|sticker-in)\b/g,'ql-$1');
   });
   scoped.walkAtRules('keyframes',at=>{at.params='ql-'+at.params;});
   scoped.walkRules(rule=>{
