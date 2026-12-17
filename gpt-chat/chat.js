@@ -101,7 +101,7 @@
   function reveal(turn,focus) {
     const agent=turn.querySelector('.words');
     agent.tabIndex=-1;
-    if(focus) agent.focus({preventScroll:true});
+    if(focus) { $('#announce').textContent=''; agent.focus({preventScroll:true}); }
     else $('#announce').textContent=agent.innerText;
     requestAnimationFrame(()=>{
       if(!turn.isConnected) return;
@@ -139,6 +139,7 @@
   }
   function rewind(i,keyboard) {
     clearTimeout(timer);
+    $('#announce').textContent='';
     busy=false;
     finished=false;
     answers=answers.slice(0,i);
