@@ -42,7 +42,7 @@
     ]
   };
   const labels = {adult:'Для взрослых',child:'Для детей'};
-  let type, step, answers;
+  let type, step, answers, direct = false;
   function track(event, data = {}) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({event, demo:true, landing_variant:'gpt-ads', product:type || 'unknown', ...data});
@@ -54,6 +54,7 @@
     $('#qtitle').focus({preventScroll:true});
   }
   function start(product) {
+    direct = false;
     type = product;
     step = 0;
     answers = [];
@@ -70,25 +71,24 @@
       options.map((text,i)=>'<button class="choice" data-index="'+i+'" aria-pressed="'+(answers[step]===i)+'">'+text+arrow+'</button>').join('')+back);
   }
   function comment() {
-    return ['Заявка с посадочной GPT Ads',labels[type],
-      ...questions[type].map(([field,,options],i)=>field+': '+options[answers[i]]),
+    return ['Заявка с посадочной GPT Ads',direct ? 'Оставил контакт без теста' : labels[type],
+      ...(direct ? [] : questions[type].map(([field,,options],i)=>field+': '+options[answers[i]])),
       ...Object.entries(attribution).map(([key,value])=>key+': '+value)
     ].join('\n');
   }
   function contacts(head) {
-    const goal = answers[type==='adult'?0:1];
-    const demo = examples[type][goal];
-    const caption = ['Занятия в группе','Индивидуальные занятия','Группа или индивидуально'][answers[3]];
+    const caption = direct ? 'Оставьте контакт' : ['Занятия в группе','Индивидуальные занятия','Группа или индивидуально'][answers[3]];
+    const demo = direct ? '' : examples[type][answers[type==='adult'?0:1]];
     show(head+'<h2 id="qtitle" tabindex="-1">'+caption+'</h2>'+
-      '<p class="result">'+demo+'</p>'+
-      '<p>Пришлём в WhatsApp расписание и стоимость '+(answers[3]===2?'обоих форматов.':'занятий.')+'</p>'+
+      (demo ? '<p class="result">'+demo+'</p>' : '')+
+      '<p>Пришлём в WhatsApp расписание и стоимость '+(!direct && answers[3]===2?'обоих форматов.':'занятий.')+'</p>'+
       '<form autocomplete="off"><label for="name">'+(type==='child'?'Имя родителя':'Ваше имя')+'</label>'+
       '<input id="name" name="person" required maxlength="70" placeholder="Имя">'+
       '<label for="phone">Номер WhatsApp</label>'+
       '<input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required>'+
       '<button class="cta" type="submit">Получить расписание и цены'+arrow+'</button>'+
       '<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных для связи с вами.</small>'+
-      '<small class="demo">Демо. Используйте вымышленные данные. Заявка не отправляется.</small></form>'+back);
+      '<small class="demo">Демо. Используйте вымышленные данные. Заявка не отправляется.</small></form>'+(direct ? '<button class="back" type="button" data-finish>'+arrow+'Назад</button>' : back));
     const person = $('#name'), phone = $('#phone');
     for (const input of [person,phone]) input.oninput = () => input.setCustomValidity('');
     stage.querySelector('form').onsubmit = e => {
@@ -104,9 +104,9 @@
       }
       // The demo intentionally never transmits or persists contact details.
       const note = comment();
-      track('quiz_demo_submit');
-      show('<h2 id="qtitle" tabindex="-1">Подбор завершён</h2><p>Это демонстрация. Контакты не сохранены, сообщение в WhatsApp не придёт.</p>'+
-        '<details><summary>Ответы для менеджера</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p></details>'+
+      track(direct ? 'direct_demo_submit' : 'quiz_demo_submit');
+      show('<h2 id="qtitle" tabindex="-1">'+(direct ? 'Демо-заявка проверена' : 'Подбор завершён')+'</h2><p>Это демонстрация. Контакты не сохранены, сообщение в WhatsApp не придёт.</p>'+
+        '<details><summary>'+(direct ? 'Примечание для менеджера' : 'Ответы для менеджера')+'</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere"></p></details>'+
         '<button class="cta" data-finish>Готово</button>');
       stage.querySelector('details p').textContent = note;
     };
@@ -131,6 +131,13 @@
       selectProduct();
     } else if (button.matches('.close,[data-finish]')) {
       button.closest('dialog').close();
+    } else if ('direct' in data) {
+      direct = true;
+      type = undefined;
+      track('direct_start');
+      contacts('');
+    } else if ('select' in data) {
+      selectProduct();
     } else if (data.start) {
       start(data.start);
     } else if ('index' in data) {
