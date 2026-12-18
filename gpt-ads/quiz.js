@@ -121,6 +121,7 @@
     show('<img class="thanks-photo" src="../media/qazline-13.webp" width="760" height="1140" alt="">'+
       '<h2 id="qtitle" tabindex="-1" lang="kk">Рақмет!</h2>'+
       (confirmed ? '<p>Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.</p>' : '')+
+      (confirmed ? '<a class="qazline-instagram-cta" href="https://www.instagram.com/qazline.kz/" target="_blank" rel="noopener noreferrer">Подпишитесь на наш Instagram</a>' : '')+
       '<button class="cta" data-finish>Готово</button>');
   }
   function selectProduct() {
