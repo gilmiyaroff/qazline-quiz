@@ -154,6 +154,9 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
 #ql-ads .ql-consent a,#ql-ads .ql-unavailable a{color:#a23d05;text-decoration:underline}
 #ql-ads .ql-native-slot{margin:18px 0 0 46px;max-width:560px} @media(max-width:620px){#ql-ads .ql-native-slot{margin-left:0}}
 #ql-ads .ql-form-mounted form{box-sizing:border-box;max-width:100%;margin:12px 0 0;padding:0;border:0;box-shadow:none}
+#ql-ads .qazline-instagram-cta{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;padding:9px 16px;border:1px solid #c9d4f1;border-radius:12px;background:#eef3ff;color:#243d86;font-size:15px;font-weight:600;line-height:1.3;text-decoration:none;text-align:center;box-sizing:border-box}
+#ql-ads .qazline-instagram-cta:hover{background:#e2ebff}
+#ql-ads .qazline-instagram-cta:focus-visible{outline:2px solid #395cba;outline-offset:3px}
 </style>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -425,6 +428,7 @@ body:has(#ql-ads dialog[open]){overflow:hidden}
     show('<img class="thanks-photo" src="https://gilmiyaroff.github.io/qazline-quiz/media/qazline-13.webp" width="760" height="1140" alt="">'+
       '<h2 id="qtitle" tabindex="-1" lang="kk">Рақмет!</h2>'+
       (confirmed ? '<p>Заявка принята. Напишем вам в WhatsApp и пришлём расписание и цены.</p>' : '')+
+      (confirmed ? '<a class="qazline-instagram-cta" href="https://www.instagram.com/qazline.kz/" target="_blank" rel="noopener noreferrer">Подпишитесь на наш Instagram</a>' : '')+
       '<button class="cta" data-finish>Готово</button>');
   }
   function selectProduct() {
