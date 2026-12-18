@@ -226,6 +226,13 @@
     last.append(note,stickerMessage);
     const done=element('div','done'), again=element('button','answer','Начать заново');
     again.addEventListener('click',()=>rewind(0,true));
+    if (confirmed) {
+      const instagram=element('a','qazline-instagram-cta','Подпишитесь на наш Instagram');
+      instagram.href='https://www.instagram.com/qazline.kz/';
+      instagram.target='_blank';
+      instagram.rel='noopener noreferrer';
+      done.append(instagram,document.createElement('br'));
+    }
     done.append(again);
     last.append(done);
     thread.append(last);
